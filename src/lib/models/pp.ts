@@ -11,7 +11,7 @@ export interface PP {
   diff: number;
 }
 
-export interface PPGCSDOCFORMAT {
+export interface PPDocFormat {
   date: string;
   data: PP[];
 }

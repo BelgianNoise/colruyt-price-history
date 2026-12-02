@@ -1,7 +1,7 @@
 import type { ServerLoadEvent } from '@sveltejs/kit';
-import { Storage } from '@google-cloud/storage';
-import type { PriceChange, PriceChangeGCSDOCFORMAT } from '$lib/models/price-change';
-import type { PP, PPGCSDOCFORMAT } from '$lib/models/pp';
+import { getStorageJSON } from '$lib/server/storage';
+import type { PriceChange, PriceChangeDocFormat } from '$lib/models/price-change';
+import type { PP, PPDocFormat } from '$lib/models/pp';
 
 export interface RootLoadResults {
   pp: PP[];
@@ -35,12 +35,7 @@ export async function load(
 
 async function getPP(): Promise<PP[]> {
   try {
-    const storage = new Storage();
-    const bucket = storage.bucket('colruyt-products');
-    const file = bucket.file('prettige-prijzen/pp-mini.json');
-    const [ fileContent ] = await file.download();
-    const fileString = fileContent.toString();
-    const fileJson: PPGCSDOCFORMAT = JSON.parse(fileString);
+    const fileJson = await getStorageJSON<PPDocFormat>('prettige-prijzen', 'pp-mini.json');
     if (new Date(fileJson.date).getTime() < new Date().getTime() - 24 * 60 * 60 * 1000) {
       return [];
     }
@@ -53,12 +48,7 @@ async function getPP(): Promise<PP[]> {
 
 async function getPPNew(): Promise<PP[]> {
   try {
-    const storage = new Storage();
-    const bucket = storage.bucket('colruyt-products');
-    const file = bucket.file('prettige-prijzen/pp-changes-mini.json');
-    const [ fileContent ] = await file.download();
-    const fileString = fileContent.toString();
-    const fileJson: PPGCSDOCFORMAT = JSON.parse(fileString);
+    const fileJson = await getStorageJSON<PPDocFormat>('prettige-prijzen', 'pp-changes-mini.json');
     if (new Date(fileJson.date).getTime() < new Date().getTime() - 24 * 60 * 60 * 1000) {
       return [];
     }
@@ -71,12 +61,7 @@ async function getPPNew(): Promise<PP[]> {
 
 async function getSS(): Promise<PriceChange[]> {
   try {
-    const storage = new Storage();
-    const bucket = storage.bucket('colruyt-products');
-    const file = bucket.file('sterkste-stijgers/ss-mini.json');
-    const [ fileContent ] = await file.download();
-    const fileString = fileContent.toString();
-    const fileJson: PriceChangeGCSDOCFORMAT = JSON.parse(fileString);
+    const fileJson = await getStorageJSON<PriceChangeDocFormat>('sterkste-stijgers', 'ss-mini.json');
     if (new Date(fileJson.date).getTime() < new Date().getTime() - 24 * 60 * 60 * 1000) {
       return [];
     }
@@ -89,12 +74,7 @@ async function getSS(): Promise<PriceChange[]> {
 
 async function getDD(): Promise<PriceChange[]> {
   try {
-    const storage = new Storage();
-    const bucket = storage.bucket('colruyt-products');
-    const file = bucket.file('drastische-dalers/dd-mini.json');
-    const [ fileContent ] = await file.download();
-    const fileString = fileContent.toString();
-    const fileJson: PriceChangeGCSDOCFORMAT = JSON.parse(fileString);
+    const fileJson = await getStorageJSON<PriceChangeDocFormat>('drastische-dalers', 'dd-mini.json');
     if (new Date(fileJson.date).getTime() < new Date().getTime() - 24 * 60 * 60 * 1000) {
       return [];
     }
