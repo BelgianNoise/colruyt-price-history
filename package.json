@@ -11,9 +11,9 @@
 		"lint": "eslint ."
 	},
 	"devDependencies": {
-		"@google-cloud/storage": "^6.11.0",
-		"@sveltejs/adapter-auto": "^6.0.1",
+		"@sveltejs/adapter-vercel": "^6.3.5",
 		"@sveltejs/kit": "^2.27.0",
+		"@sveltejs/vite-plugin-svelte": "^6.2.4",
 		"@types/pg": "^8.10.2",
 		"@typescript-eslint/eslint-plugin": "^5.45.0",
 		"@typescript-eslint/parser": "^5.45.0",
