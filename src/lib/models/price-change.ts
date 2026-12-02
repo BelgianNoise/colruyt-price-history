@@ -8,7 +8,7 @@ export interface PriceChange extends Product {
   oldPrice: Price;
 }
 
-export interface PriceChangeGCSDOCFORMAT {
+export interface PriceChangeDocFormat {
   date: string;
   data: PriceChange[];
 }
