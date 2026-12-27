@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-alegreya-sans), Candara, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-text: var(--brand-text);
+  --color-brand-dim: var(--brand-dim);
+  --color-deal: var(--deal);
+  --color-saving: var(--saving);
+  --leading-display: 0.9;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1e1208;
+  --card: #ffffff;
+  --card-foreground: #1e1208;
+  --popover: #ffffff;
+  --popover-foreground: #1e1208;
+  --primary: #1e1208;
+  --primary-foreground: #ffffff;
+  --secondary: #eeebe8;
+  --secondary-foreground: #1e1208;
+  --muted: #eeebe8;
+  --muted-foreground: #5c5048;
+  --accent: #ffeadb;
+  --accent-foreground: #1e1208;
+  --destructive: #d0021b;
+  --border: #d3cbc4;
+  --input: #1e1208;
+  --ring: #1e1208;
+  --brand: #f5822a;
+  --brand-soft: #ffeadb;
+  --brand-text: #a64300;
+  --brand-dim: #e3a67b;
+  --deal: #d0021b;
+  --saving: #0b6b3a;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  body {
+    @apply bg-background font-sans text-lg leading-snug text-foreground lining-nums;
+  }
+  h1,
+  h2 {
+    @apply leading-none font-black tracking-tight text-balance;
+  }
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-300 px-4 sm:px-10;
+}

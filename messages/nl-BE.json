@@ -1,0 +1,121 @@
+{
+  "site": {
+    "alternative-name": "Prijzen & promo's"
+  },
+  "metadata": {
+    "title": "Is die korting echt een korting? | {name}",
+    "title-template": "%s | {name}",
+    "description": "Bekijk de prijsgeschiedenis van elk product bij Colruyt en ontdek welke promo's vandaag echt goedkoper zijn dan anders."
+  },
+  "open-graph-image": {
+    "alt": "{name}: is die korting echt een korting?",
+    "title": "Is die korting echt een korting?"
+  },
+  "navigation": {
+    "promos": "Promo's",
+    "lists": "Mijn lijstjes"
+  },
+  "site-header": {
+    "home": "{name}, naar het begin",
+    "main-menu": "Hoofdmenu",
+    "menu": "Menu",
+    "store": "Winkel:"
+  },
+  "site-footer": {
+    "product-count": "{count, number} producten, elke ochtend opnieuw nagekeken.",
+    "last-prices": "Laatste prijzen: {day, date, ::EEEEdMMMMyyyy}",
+    "no-prices-yet": "De eerste prijzen van {store} komen eraan.",
+    "menu": "Onderaan",
+    "choose-other-store": "{store}, andere winkel kiezen",
+    "source-code": "Broncode op GitHub",
+    "disclaimer": "Een onafhankelijk project, niet gelieerd aan Colruyt of Colruyt Group. Aan de prijzen kan je geen rechten ontlenen."
+  },
+  "landing-page": {
+    "title": "Is die korting echt een korting?",
+    "intro": "Tik een product in. Wij kennen de prijs van gisteren, vorige maand en vorig jaar.",
+    "new-deals": {
+      "title": "Nieuw in promo",
+      "subtitle": "Sinds {since, date, ::EEEEdMMMM}, met de hoeveelheidskorting meegerekend.",
+      "link": "Alle {count, number} nieuwe promo's"
+    },
+    "lists": {
+      "title": "En je gewone winkelkar?",
+      "text": "Zet je vaste boodschappen in een lijstje. Elke ochtend rekenen wij uit wat ze kosten, en wie de schuldige is als het meer is.",
+      "button": "Begin een lijstje"
+    },
+    "biggest-deals": {
+      "title": "Hoogste kortingen",
+      "subtitle": "Vergeleken met de gemiddelde prijs van de laatste 30 dagen.",
+      "link": "Alle {count, number} promo's"
+    }
+  },
+  "search-form": {
+    "label": "Zoek een product",
+    "placeholder": "cola zero",
+    "button": "zoeken"
+  },
+  "podium": {
+    "title": "De drie straffste promo's van vandaag"
+  },
+  "deal": {
+    "per-piece": "per stuk",
+    "per-kilo": "per kilo",
+    "from-pieces": "vanaf {quantity, number}",
+    "from-kilos": "vanaf {quantity, number} kg",
+    "usual-price": "gewoonlijk"
+  },
+  "example-list": {
+    "title": "Weekboodschappen",
+    "example": "voorbeeld",
+    "price-change": "{amount} duurder<br></br>dan vorig jaar",
+    "products": {
+      "coffee": "Douwe Egberts Dessert",
+      "chocolate": "Côte d'Or melk",
+      "bread": "Bruin brood vierkant",
+      "eggs": "Boni vrije-uitloopeieren L",
+      "cola": "Coca-Cola"
+    }
+  },
+  "store-picker": {
+    "title": "Kies je winkel",
+    "intro": "Prijzen en promo's verschillen per winkel.",
+    "search-label": "Zoek je winkel",
+    "search-placeholder": "Gemeente of postcode",
+    "near-me": "Zoek dicht bij mij",
+    "distance": "{km, number} km",
+    "current-store": "Jouw winkel",
+    "close": "Sluiten",
+    "remembered": "We onthouden je keuze op dit toestel.",
+    "loading-failed": "We kunnen de winkels nu niet ophalen.",
+    "choosing-failed": "Kiezen is niet gelukt. Probeer het nog eens.",
+    "locating-failed": "Je browser geeft je locatie niet door. Zoek op gemeente of postcode.",
+    "nothing-found": {
+      "title": "Geen Colruyt gevonden.",
+      "text": "Probeer de naam van een gemeente in de buurt."
+    },
+    "request": {
+      "title": "Hier hebben we nog geen prijzen van",
+      "text": "Vraag je winkel aan, dan volgen we ze vanaf dat moment.",
+      "button": "Vraag aan",
+      "button-label": "Vraag {store} aan",
+      "mail-subject": "Winkel aanvragen: {store} ({id})"
+    }
+  },
+  "store-map": {
+    "label": "Kaart met alle Colruyt-winkels in België en Luxemburg",
+    "choose": "Kies {store}",
+    "enabled-stores": "{count, number} winkels die we volgen",
+    "other-stores": "{count, number} andere, aan te vragen"
+  },
+  "not-found-page": {
+    "meta-title": "Pagina niet gevonden",
+    "title": "Hier ligt niets in het rek.",
+    "text": "Deze pagina bestaat niet, of nog niet: we zijn de site aan het vernieuwen.",
+    "button": "Naar het begin"
+  },
+  "error-page": {
+    "title": "De kassa hapert.",
+    "text": "We kunnen de prijzen nu niet ophalen. Probeer het zo nog eens.",
+    "button": "Opnieuw proberen"
+  }
+}
