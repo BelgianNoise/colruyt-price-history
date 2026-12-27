@@ -3,6 +3,7 @@
 import { MapPinIcon, MenuIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/shadcn/button";
 import { StorePickerButton } from "@/components/store-picker/store-picker";
@@ -19,6 +20,7 @@ export function SiteHeader({ storeName }: { storeName: string }) {
   const t = useTranslations("site-header");
   const tNavigation = useTranslations("navigation");
   const tSite = useTranslations("site");
+  const page = useSelectedLayoutSegment();
   return (
     <header className="bg-brand">
       <div className="wrap flex min-h-17 items-center gap-x-8 sm:min-h-21">
@@ -35,7 +37,8 @@ export function SiteHeader({ storeName }: { storeName: string }) {
             <Link
               key={href}
               href={href}
-              className="flex min-h-11 items-center text-xl font-bold hover:underline"
+              aria-current={href === `/${page}` ? "page" : undefined}
+              className="flex min-h-11 items-center text-xl font-bold decoration-3 underline-offset-8 hover:underline aria-[current=page]:underline"
             >
               {tNavigation(key)}
             </Link>

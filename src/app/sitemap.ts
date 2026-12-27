@@ -4,5 +4,8 @@ import { DEFAULT_STORE_ID, SITE_URL } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastPriceDay = await getLastPriceDay(DEFAULT_STORE_ID);
-  return [{ url: SITE_URL, lastModified: lastPriceDay ?? undefined }];
+  return [SITE_URL, `${SITE_URL}/promos`].map((url) => ({
+    url,
+    lastModified: lastPriceDay ?? undefined,
+  }));
 }

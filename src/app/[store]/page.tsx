@@ -53,7 +53,7 @@ export default async function LandingPage({ params }: PageProps<"/[store]">) {
               since: new Date(newDeals.since),
             })}
             linkLabel={t("new-deals.link", { count: newDeals.count })}
-            href="/promos?toon=nieuw"
+            href="/promos?view=new"
           />
           <div className="grid gap-px overflow-hidden rounded border bg-border lg:grid-cols-2">
             {newDeals.deals.map((deal) => (
