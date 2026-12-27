@@ -1,0 +1,73 @@
+name: Checks
+
+on: push
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: Lint and typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm run typecheck
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:19
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: colruyt_data
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/colruyt_data
+    steps:
+      - uses: actions/checkout@v7
+
+      # The build reads the database. The scraper's schema comes with two stores, but no products.
+      - uses: actions/checkout@v7
+        with:
+          repository: BelgianNoise/colruyt-products-scraper
+          path: scraper
+          sparse-checkout: sql
+
+      - name: Create the database schema
+        working-directory: scraper/sql
+        run: >-
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1
+          -c "CREATE ROLE colruyt_data_reader; CREATE ROLE colruyt_data_writer;"
+          -f schemas_orchestrator.sql
+          -f schemas_products.sql
+          -f best_prices.sql
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
