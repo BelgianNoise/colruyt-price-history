@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { readPromoFilters, toFiltersSegment } from "@/lib/promo-filters";
 import { DEFAULT_STORE_ID, STORE_COOKIE } from "@/lib/site";
 
 // Page live inside a /<storeId> prefix, but the user
@@ -7,6 +8,10 @@ export function proxy(request: NextRequest) {
   const chosen = request.cookies.get(STORE_COOKIE)?.value ?? "";
   const storeId = /^\d{1,5}$/.test(chosen) ? chosen : DEFAULT_STORE_ID;
   const url = request.nextUrl.clone();
+  if (url.pathname === "/promos") {
+    const filters = readPromoFilters(url.searchParams);
+    url.pathname += `/${toFiltersSegment(filters)}`;
+  }
   url.pathname = `/${storeId}${url.pathname}`;
   return NextResponse.rewrite(url);
 }

@@ -2,6 +2,9 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { query } from "@/lib/db";
 
+// A product that is more than 5% cheaper today than its average of the last 30
+// days. Visitors see it as a "promo". Not the same as products.promotion, which
+// is a promotion of Colruyt itself: a quantity price can also make it a deal.
 export type Deal = {
   id: string;
   brand: string;
@@ -54,13 +57,14 @@ export async function countDeals(storeId: string): Promise<number> {
   return count;
 }
 
-export type NewDeals = { since: string; count: number; deals: Deal[] };
+const MIN_NEW_DEALS = 6;
+
+export type NewDealsPeriod = { since: string; count: number };
 
 // Some days have no new deals at all, so this goes back as many days as needed.
-export async function getNewDeals(
+export async function getNewDealsPeriod(
   storeId: string,
-  limit: number,
-): Promise<NewDeals | null> {
+): Promise<NewDealsPeriod | null> {
   "use cache";
   cacheLife("prices");
   const days = await query<{ day: string; count: number }>(
@@ -74,13 +78,25 @@ export async function getNewDeals(
   let count = 0;
   for (const { day, count: countOfDay } of days) {
     count += countOfDay;
-    if (count < limit) continue;
-    const deals = await query<Deal>(dealsQuery(`${DEAL_DAY} >= $3::date`), [
-      storeId,
-      limit,
-      day,
-    ]);
-    return { since: day, count, deals };
+    if (count >= MIN_NEW_DEALS) return { since: day, count };
   }
   return null;
+}
+
+export type NewDeals = NewDealsPeriod & { deals: Deal[] };
+
+export async function getNewDeals(
+  storeId: string,
+  limit: number,
+): Promise<NewDeals | null> {
+  "use cache";
+  cacheLife("prices");
+  const period = await getNewDealsPeriod(storeId);
+  if (!period) return null;
+  const deals = await query<Deal>(dealsQuery(`${DEAL_DAY} >= $3::date`), [
+    storeId,
+    limit,
+    period.since,
+  ]);
+  return { ...period, deals };
 }

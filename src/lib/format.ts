@@ -15,6 +15,14 @@ export function formatPriceChange(amount: number): string {
   return `${cents > 0 ? "+" : "−"} ${formatEuro(Math.abs(cents) / 100).replace(/^€\s*/, "")}`;
 }
 
+const listFormat = new Intl.ListFormat(LOCALE);
+
+// "Bereidingen/Charcuterie/Vis" becomes "Bereidingen, charcuterie en vis"
+export function formatAisleName(name: string): string {
+  const [first, ...others] = name.replace(/^Colruyt-b/, "B").split("/");
+  return listFormat.format([first, ...others.map((o) => o.toLowerCase())]);
+}
+
 export function formatProductName(brand: string, name: string): string {
   return [brand, name].filter(Boolean).join(" ");
 }

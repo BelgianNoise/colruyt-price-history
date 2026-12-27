@@ -49,6 +49,43 @@
       "link": "Alle {count, number} promo's"
     }
   },
+  "promos-page": {
+    "title": "Alle promo's",
+    "title-new": "Nieuwe promo's",
+    "description": "Alle producten die vandaag bij Colruyt meer dan 5% goedkoper zijn dan hun gemiddelde prijs van de laatste 30 dagen, met de hoeveelheidskorting meegerekend.",
+    "intro": "{count, number} producten in {store} zijn vandaag meer dan 5% goedkoper dan hun gemiddelde van de laatste 30 dagen.",
+    "tabs": {
+      "label": "Welke promo's",
+      "all": "Alle",
+      "new": "Nieuw"
+    },
+    "search": {
+      "label": "Zoek in deze promo's",
+      "placeholder": "Zoek een promo",
+      "clear": "Zoekopdracht wissen"
+    },
+    "aisles": {
+      "title": "Afdeling",
+      "other": "Overige",
+      "chosen-count": "{count, number} gekozen",
+      "close": "Sluiten",
+      "clear": "Wissen",
+      "show": "Toon {count, plural, one {# promo} other {# promo's}}",
+      "remove": "{aisle} niet meer tonen",
+      "clear-all": "Alles wissen"
+    },
+    "results": {
+      "count": "{count, plural, one {# promo} other {# promo's}}",
+      "sorted": "met de grootste korting eerst",
+      "since": "sinds {since, date, ::EEEEdMMMM}",
+      "for": "voor “{search}”",
+      "more": "Toon nog {count, plural, one {# promo} other {# promo's}}",
+      "shown": "{shown, number} van {total, number} getoond",
+      "none": "Hier vinden we geen promo's voor.",
+      "not-found": "Niet gevonden wat je zocht?",
+      "search-all": "Zoek “{search}” in alle producten"
+    }
+  },
   "search-form": {
     "label": "Zoek een product",
     "placeholder": "cola zero",
