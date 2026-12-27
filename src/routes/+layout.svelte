@@ -2,6 +2,7 @@
   import "./styles.css"
   import Header from "$lib/components/header.svelte";
   import Footer from "$lib/components/footer.svelte";
+  import MaintenanceNotice from "$lib/components/maintenance-notice.svelte";
   // Setup chart.js to use globally
   import { Chart, registerables } from 'chart.js';
   Chart.register(...registerables);
@@ -17,6 +18,7 @@
     <slot />
   </div>
   <Footer />
+  <MaintenanceNotice />
 </div>
 
 <style>
