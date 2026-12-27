@@ -33,7 +33,7 @@ export default async function LandingPage({ params }: PageProps<"/[store]">) {
       <section className="bg-brand">
         <div className="wrap grid items-end gap-x-14 gap-y-9 pt-6 lg:grid-cols-2">
           <div className="self-center lg:pb-12">
-            <h1 className="text-6xl lg:text-7xl xl:text-8xl leading-display">
+            <h1 className="text-3xl lg:text-5xl xl:text-7xl leading-display">
               {t("title")}
             </h1>
             <p className="mt-5 mb-6 max-w-xl text-xl leading-snug sm:text-2xl">
