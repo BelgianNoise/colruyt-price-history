@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { PillButton } from "@/components/pill-button";
-import { AisleCheckboxes } from "@/components/promos/aisle-checkboxes";
+import { AisleCheckboxes } from "@/components/product-filters/aisle-checkboxes";
 import { Button } from "@/components/shadcn/button";
 import {
   Dialog,
@@ -15,20 +15,23 @@ import {
   DialogTrigger,
 } from "@/components/shadcn/dialog";
 import {
-  promosHref,
-  PROMOS_PER_PAGE,
-  type PromoFilters,
-} from "@/lib/promo-filters";
-import type { Aisle } from "@/lib/promos";
+  filtersHref,
+  PRODUCTS_PER_PAGE,
+  type FilteredPage,
+  type ProductFilters,
+} from "@/lib/product-filters";
+import type { Aisle } from "@/lib/products";
 
 export function AisleSheet({
+  page,
   aisles,
   filters,
 }: {
+  page: FilteredPage;
   aisles: Aisle[];
-  filters: PromoFilters;
+  filters: ProductFilters;
 }) {
-  const t = useTranslations("promos-page.aisles");
+  const t = useTranslations("aisles");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(filters.aisles);
@@ -45,7 +48,7 @@ export function AisleSheet({
   function show() {
     setOpen(false);
     router.push(
-      promosHref({ ...filters, aisles: selected, limit: PROMOS_PER_PAGE }),
+      filtersHref(page, { ...filters, aisles: selected, limit: PRODUCTS_PER_PAGE }),
       { scroll: false },
     );
   }
@@ -95,7 +98,7 @@ export function AisleSheet({
             {t("clear")}
           </PillButton>
           <PillButton onClick={show} className="flex-1">
-            {t("show", { count })}
+            {t(page === "/promos" ? "show-promos" : "show-products", { count })}
           </PillButton>
         </div>
       </DialogContent>

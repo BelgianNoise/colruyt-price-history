@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { KeepFocus } from "@/components/promos/keep-focus";
-import { PromoSearch } from "@/components/promos/promo-search";
+import { KeepFocus } from "@/components/product-filters/keep-focus";
+import { SearchField } from "@/components/product-filters/search-field";
 import { PromoTabs } from "@/components/promos/promo-tabs";
 import { countDeals, getNewDealsPeriod } from "@/lib/deals";
 import { getStoreOrDefault } from "@/lib/stores";
@@ -31,7 +31,14 @@ export default async function PromosLayout({
         </div>
       </section>
       <KeepFocus className="wrap grid grid-cols-[minmax(0,1fr)_auto] gap-x-2.5 gap-y-4 pt-6 pb-12 [grid-template-areas:'search_aisles'_'results_results'] sm:pt-9 sm:pb-20 lg:grid-cols-[--spacing(65)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:[grid-template-areas:'aisles_search'_'aisles_results']">
-        <PromoSearch />
+        <SearchField
+          page="/promos"
+          label={t("search.label")}
+          placeholder={t("search.placeholder")}
+          className="min-w-0 [grid-area:search]"
+          groupClassName="h-12 rounded pr-1 pl-3.5 sm:h-13"
+          inputClassName="text-lg sm:text-xl md:text-xl"
+        />
         {children}
       </KeepFocus>
     </>

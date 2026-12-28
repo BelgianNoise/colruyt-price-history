@@ -4,7 +4,7 @@ import { LoaderCircleIcon, SearchIcon, XIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useTransition } from "react";
-import { usePromoFilters } from "@/components/promos/use-promo-filters";
+import { useProductFilters } from "@/components/product-filters/use-product-filters";
 import {
   InputGroup,
   InputGroupAddon,
@@ -13,17 +13,35 @@ import {
 } from "@/components/shadcn/input-group";
 import {
   cleanSearch,
-  promosHref,
-  PROMOS_PER_PAGE,
-  readPromoFilters,
-} from "@/lib/promo-filters";
+  filtersHref,
+  PRODUCTS_PER_PAGE,
+  readFilters,
+  type FilteredPage,
+} from "@/lib/product-filters";
+import { cn } from "@/lib/utils";
 
 const TYPING_PAUSE_MS = 300;
 
-export function PromoSearch() {
-  const t = useTranslations("promos-page.search");
+type SearchFieldProps = {
+  page: FilteredPage;
+  label: string;
+  placeholder: string;
+  className?: string;
+  groupClassName?: string;
+  inputClassName?: string;
+};
+
+export function SearchField({
+  page,
+  label,
+  placeholder,
+  className,
+  groupClassName,
+  inputClassName,
+}: SearchFieldProps) {
+  const t = useTranslations("search-field");
   const router = useRouter();
-  const { search: currentSearch } = usePromoFilters();
+  const { search: currentSearch } = useProductFilters();
   const input = useRef<HTMLInputElement>(null);
   const typingPause = useRef<number>(undefined);
   const [isSearching, startSearch] = useTransition();
@@ -41,10 +59,10 @@ export function PromoSearch() {
     window.clearTimeout(typingPause.current);
     const search = cleanSearch(input.current?.value ?? "");
     // from the URL, because an aisle can be chosen during the pause
-    const current = readPromoFilters(new URLSearchParams(location.search));
+    const current = readFilters(new URLSearchParams(location.search));
     startSearch(() =>
       router.replace(
-        promosHref({ ...current, search, limit: PROMOS_PER_PAGE }),
+        filtersHref(page, { ...current, search, limit: PRODUCTS_PER_PAGE }),
         { scroll: false },
       ),
     );
@@ -64,16 +82,16 @@ export function PromoSearch() {
 
   return (
     <form
-      action="/promos"
+      action={page}
       role="search"
       onSubmit={(event) => {
         event.preventDefault();
         search();
       }}
-      className="min-w-0 [grid-area:search]"
+      className={className}
     >
-      <InputGroup className="h-12 rounded sm:h-13">
-        <InputGroupAddon className="pl-3.5 text-foreground">
+      <InputGroup className={groupClassName}>
+        <InputGroupAddon className="pl-0 text-foreground">
           {isSearching ? (
             <LoaderCircleIcon className="size-5 animate-spin" />
           ) : (
@@ -87,13 +105,13 @@ export function PromoSearch() {
           onChange={searchAfterPause}
           enterKeyHint="search"
           autoComplete="off"
-          aria-label={t("label")}
-          placeholder={t("placeholder")}
-          className="peer h-full text-lg sm:text-xl md:text-xl"
+          aria-label={label}
+          placeholder={placeholder}
+          className={cn("peer h-full", inputClassName)}
         />
         <InputGroupAddon
           align="inline-end"
-          className="py-0 pr-1 peer-placeholder-shown:invisible has-[>button]:mr-0"
+          className="p-0 peer-placeholder-shown:invisible has-[>button]:mr-0"
         >
           <InputGroupButton
             onClick={clear}

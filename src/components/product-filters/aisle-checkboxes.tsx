@@ -1,6 +1,6 @@
 import { useFormatter } from "next-intl";
 import { Checkbox } from "@/components/shadcn/checkbox";
-import type { Aisle } from "@/lib/promos";
+import type { Aisle } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
 export function AisleCheckboxes({

@@ -1,29 +1,18 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import { query } from "@/lib/db";
+import { PRODUCT_IMAGE, type Product } from "@/lib/products";
 
 // A product that is more than 5% cheaper today than its average of the last 30
 // days. Visitors see it as a "promo". Not the same as products.promotion, which
 // is a promotion of Colruyt itself: a quantity price can also make it a deal.
-export type Deal = {
-  id: string;
-  brand: string;
-  name: string;
-  content: string;
-  image: string;
-  isWeightArticle: boolean;
-  price: number;
-  minQuantity: number | null;
-  unit: "S" | "K" | null;
-  usualPrice: number;
-  percentOff: number;
-};
+export type Deal = Product & { percentOff: number };
 
 const DEAL_DAY = `(b.deal_since AT TIME ZONE 'Europe/Brussels')::date`;
 
 function dealsQuery(where: string) {
   return `
-    SELECT p.id, p.brand, p.name, p.content, p.square_image AS image,
+    SELECT p.id, p.brand, p.name, p.content, ${PRODUCT_IMAGE} AS image,
            p.is_weight_article AS "isWeightArticle",
            b.best_price::float8 AS price, b.min_quantity::float8 AS "minQuantity", b.unit,
            a.average_30_days::float8 AS "usualPrice",
