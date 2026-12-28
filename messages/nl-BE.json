@@ -132,9 +132,13 @@
     },
     "request": {
       "title": "Hier hebben we nog geen prijzen van",
-      "text": "Vraag je winkel aan, dan volgen we ze vanaf dat moment.",
+      "text": "Kies een andere winkel in je buurt, of vraag deze aan.",
       "button": "Vraag aan",
       "button-label": "Vraag {store} aan",
+      "tip": "De meeste prijzen en promo's zijn gelijk binnen dezelfde regio. Misschien volgen we al een andere winkel bij jou in de buurt. Merk je later toch verschillen? Dan kan je deze winkel altijd nog aanvragen.",
+      "show-enabled": "Bekijk de winkels",
+      "send": "Winkel aanvragen",
+      "send-label": "{store} aanvragen",
       "mail-subject": "Winkel aanvragen: {store} ({id})"
     }
   },

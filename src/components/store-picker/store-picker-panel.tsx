@@ -2,15 +2,17 @@
 
 import { CheckIcon, MapPinIcon, SearchIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, type ComponentProps } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   distanceInKm,
   findStores,
   sortByDistance,
   type Position,
 } from "@/components/store-picker/find-stores";
+import { OtherStores } from "@/components/store-picker/other-stores";
+import { StoreItem } from "@/components/store-picker/store-item";
 import { StoreMap } from "@/components/store-picker/store-map";
-import { Button, buttonVariants } from "@/components/shadcn/button";
+import { Button } from "@/components/shadcn/button";
 import { DialogClose, DialogTitle } from "@/components/shadcn/dialog";
 import {
   Empty,
@@ -23,14 +25,6 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/shadcn/input-group";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemTitle,
-} from "@/components/shadcn/item";
-import { CONTACT_EMAIL } from "@/lib/site";
 import type { Store } from "@/lib/stores";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +49,7 @@ export function StorePickerPanel({
   const [search, setSearch] = useState("");
   const [position, setPosition] = useState<Position | null>(null);
   const [locatingFailed, setLocatingFailed] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     fetch("/api/stores")
@@ -85,8 +80,12 @@ export function StorePickerPanel({
     : [];
   const distance = (store: Store) =>
     position && t("distance", { km: Math.round(distanceInKm(position, store)) });
-  const requestLink = ({ name, id }: Store) =>
-    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("request.mail-subject", { store: name, id }))}`;
+
+  function showEnabled() {
+    setSearch("");
+    list.current?.scrollTo({ top: 0 });
+    list.current?.focus();
+  }
 
   return (
     <>
@@ -142,7 +141,11 @@ export function StorePickerPanel({
           </div>
         )}
 
-        <div className="min-h-0 flex-1 overflow-y-auto pb-2 md:px-3">
+        <div
+          ref={list}
+          tabIndex={-1}
+          className="min-h-0 flex-1 overflow-y-auto pb-2 outline-none md:px-3"
+        >
           <ul>
             {enabled.map((store) => (
               <li key={store.id} className="border-b">
@@ -163,36 +166,11 @@ export function StorePickerPanel({
           </ul>
 
           {others.length > 0 && (
-            <div className="mx-3 my-3.5 overflow-hidden rounded-md bg-muted">
-              <p className="px-4 pt-3.5 pb-3 text-base leading-snug text-muted-foreground">
-                <b className="text-lg font-extrabold text-foreground">
-                  {t("request.title")}
-                </b>
-                <br />
-                {t("request.text")}
-              </p>
-              <ul>
-                {others.map((store) => (
-                  <li key={store.id} className="border-t">
-                    <StoreItem store={store} className="pr-3 text-muted-foreground">
-                      {distance(store)}
-                      <a
-                        href={requestLink(store)}
-                        aria-label={t("request.button-label", {
-                          store: store.name,
-                        })}
-                        className={cn(
-                          buttonVariants({ variant: "outline" }),
-                          "h-11 rounded-full px-4 text-base font-extrabold text-foreground",
-                        )}
-                      >
-                        {t("request.button")}
-                      </a>
-                    </StoreItem>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <OtherStores
+              stores={others}
+              distance={distance}
+              onShowEnabled={showEnabled}
+            />
           )}
 
           {stores.length > 0 && found.length === 0 && (
@@ -219,35 +197,6 @@ export function StorePickerPanel({
         <CloseButton className="absolute top-3.5 right-3.5 bg-background" />
       </div>
     </>
-  );
-}
-
-function StoreItem({
-  store,
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof Item> & { store: Store }) {
-  return (
-    <Item
-      {...props}
-      className={cn(
-        "min-h-15.5 flex-nowrap gap-3 rounded-none border-0 px-4 py-2 text-left",
-        className,
-      )}
-    >
-      <ItemContent className="gap-0">
-        <ItemTitle className="line-clamp-none text-lg leading-tight font-extrabold">
-          {store.name}
-        </ItemTitle>
-        <ItemDescription className="line-clamp-none text-base leading-tight">
-          {store.street}, {store.postalCode} {store.city}
-        </ItemDescription>
-      </ItemContent>
-      <ItemActions className="text-base whitespace-nowrap">
-        {children}
-      </ItemActions>
-    </Item>
   );
 }
 
