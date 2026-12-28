@@ -37,11 +37,14 @@ export function ProductCutout({ src, ...props }: ProductImageProps) {
   );
 }
 
-export function ProductShadow() {
+export function ProductShadow({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className="mx-auto -mt-2 block h-3.5 w-4/5 bg-radial-[closest-side] from-foreground/30 to-transparent"
+      className={cn(
+        "mx-auto -mt-2 block h-3.5 w-4/5 bg-radial-[closest-side] from-foreground/30 to-transparent",
+        className,
+      )}
     />
   );
 }

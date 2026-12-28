@@ -29,6 +29,7 @@
     "menu": "Onderaan",
     "choose-other-store": "{store}, andere winkel kiezen",
     "source-code": "Broncode op GitHub",
+    "discount-explanation": "De percentages in het rood vergelijken de beste prijs van vandaag met de gemiddelde prijs van de laatste 30 dagen. Zo krijg je een beter beeld van de effectieve kortingen.",
     "disclaimer": "Een onafhankelijk project, niet gelieerd aan Colruyt of Colruyt Group. Aan de prijzen kan je geen rechten ontlenen."
   },
   "landing-page": {
@@ -101,6 +102,35 @@
       "text": "Kijk of het juist geschreven is, of probeer een korter woord. We zoeken enkel in wat jouw winkel verkoopt."
     }
   },
+  "product-page": {
+    "description": "Bekijk wat {name} vandaag kost bij Colruyt, of het in promo is en hoe de prijs veranderde.",
+    "breadcrumb": {
+      "label": "Kruimelpad",
+      "all-aisles": "Alle afdelingen"
+    },
+    "price": {
+      "one-piece": "1 stuk",
+      "less-than-kilos": "Minder dan {quantity, number} kg",
+      "without-promo": "Zonder promo",
+      "average-30-days": "Gemiddeld 30 dagen",
+      "per-unit": {
+        "K": "Per kilo",
+        "L": "Per liter",
+        "S": "Per stuk in het pak",
+        "D": "Per dosis",
+        "M": "Per meter"
+      }
+    },
+    "not-sold": {
+      "title": "Niet te koop in {store}",
+      "title-no-longer": "Niet meer te koop in {store}",
+      "elsewhere": "Wel in {count, number} van de {total, number} winkels die we volgen, vanaf {price}.",
+      "nowhere": "Ook niet in de andere winkels die we volgen.",
+      "last-sale": "Laatst te koop op {day, date, long}, voor {price}.",
+      "choose-other-store": "Andere winkel kiezen"
+    },
+    "view-at-colruyt": "Bekijk op colruyt.be"
+  },
   "aisles": {
     "title": "Afdeling",
     "other": "Overige",
@@ -132,6 +162,7 @@
     "per-piece": "per stuk",
     "per-kilo": "per kilo",
     "from-pieces": "vanaf {quantity, number}",
+    "from-pieces-with-unit": "vanaf {quantity, number} stuks",
     "from-kilos": "vanaf {quantity, number} kg",
     "usual-price": "gewoonlijk"
   },

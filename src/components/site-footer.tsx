@@ -51,9 +51,10 @@ export async function SiteFooter({ store }: { store: Store }) {
               {t("source-code")}
               <ChevronRightIcon className="size-5" />
             </a>
-            <p className="mt-2 max-w-md text-base text-white/80">
-              {t("disclaimer")}
-            </p>
+            <div className="mt-2 max-w-md space-y-3 text-base text-white/80">
+              <p>{t("discount-explanation")}</p>
+              <p>{t("disclaimer")}</p>
+            </div>
           </div>
         </div>
         <Image

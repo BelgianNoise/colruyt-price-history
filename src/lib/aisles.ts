@@ -30,7 +30,9 @@ const PHOTO_PRODUCT_IDS = [
 ];
 
 // Products without an aisle are in one with an empty name.
-export async function formatAisleNames<T extends Aisle>(aisles: T[]): Promise<T[]> {
+export async function formatAisleNames<T extends { name: string }>(
+  aisles: T[],
+): Promise<T[]> {
   const t = await getTranslations("aisles");
   return aisles.map((aisle) => ({
     ...aisle,
