@@ -9,6 +9,17 @@ export function formatEuro(amount: number): string {
   return euroFormat.format(amount);
 }
 
+const smallEuroFormat = new Intl.NumberFormat(LOCALE, {
+  style: "currency",
+  currency: "EUR",
+  maximumFractionDigits: 3,
+});
+
+// The price per piece of a big pack is often less than 10 cents.
+export function formatUnitPrice(amount: number): string {
+  return (amount < 0.1 ? smallEuroFormat : euroFormat).format(amount);
+}
+
 export function formatPriceChange(amount: number): string {
   const cents = Math.round(amount * 100);
   if (cents === 0) return "=";

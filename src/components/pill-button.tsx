@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { Button, buttonVariants } from "@/components/shadcn/button";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,16 @@ export function PillButton({
   return <Button {...props} className={cn(PILL, className)} />;
 }
 
-export function PillLink({ className, ...props }: ComponentProps<typeof Link>) {
-  return <Link {...props} className={cn(buttonVariants(), PILL, className)} />;
+export function PillLink({
+  className,
+  variant,
+  ...props
+}: ComponentProps<typeof Link> &
+  Pick<VariantProps<typeof buttonVariants>, "variant">) {
+  return (
+    <Link
+      {...props}
+      className={cn(buttonVariants({ variant }), PILL, className)}
+    />
+  );
 }
