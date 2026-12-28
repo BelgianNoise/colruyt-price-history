@@ -57,7 +57,7 @@ export default async function LandingPage({ params }: PageProps<"/[store]">) {
           />
           <div className="grid gap-px overflow-hidden rounded border bg-border lg:grid-cols-2">
             {newDeals.deals.map((deal) => (
-              <ProductRow key={deal.id} deal={deal} />
+              <ProductRow key={deal.id} product={deal} />
             ))}
           </div>
         </section>
@@ -91,7 +91,7 @@ export default async function LandingPage({ params }: PageProps<"/[store]">) {
             {otherDeals.map((deal) => (
               <ProductCard
                 key={deal.id}
-                deal={deal}
+                product={deal}
                 className="w-63 flex-none snap-center sm:w-auto"
               />
             ))}

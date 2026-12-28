@@ -3,29 +3,32 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { startTransition, useOptimistic } from "react";
-import { AisleCheckboxes } from "@/components/promos/aisle-checkboxes";
+import { AisleCheckboxes } from "@/components/product-filters/aisle-checkboxes";
 import {
-  promosHref,
-  PROMOS_PER_PAGE,
-  type PromoFilters,
-} from "@/lib/promo-filters";
-import type { Aisle } from "@/lib/promos";
+  filtersHref,
+  PRODUCTS_PER_PAGE,
+  type FilteredPage,
+  type ProductFilters,
+} from "@/lib/product-filters";
+import type { Aisle } from "@/lib/products";
 
 export function AisleList({
+  page,
   aisles,
   filters,
 }: {
+  page: FilteredPage;
   aisles: Aisle[];
-  filters: PromoFilters;
+  filters: ProductFilters;
 }) {
-  const t = useTranslations("promos-page.aisles");
+  const t = useTranslations("aisles");
   const router = useRouter();
   const [selected, setSelected] = useOptimistic(filters.aisles);
 
   function select(aisles: string[]) {
     startTransition(() => {
       setSelected(aisles);
-      router.push(promosHref({ ...filters, aisles, limit: PROMOS_PER_PAGE }), {
+      router.push(filtersHref(page, { ...filters, aisles, limit: PRODUCTS_PER_PAGE }), {
         scroll: false,
       });
     });

@@ -1,17 +1,25 @@
 import Image from "next/image";
+import { MissingPhoto } from "@/components/missing-photo";
 import { cn } from "@/lib/utils";
 
 type ProductImageProps = {
-  src: string;
+  src: string | null;
   alt: string;
   className?: string;
   preload?: boolean;
 };
 
-export function ProductImage({ alt, className, ...props }: ProductImageProps) {
+export function ProductImage({
+  src,
+  alt,
+  className,
+  ...props
+}: ProductImageProps) {
+  if (!src) return <MissingPhoto className={className} />;
   return (
     <Image
       {...props}
+      src={src}
       alt={alt}
       width={500}
       height={500}
@@ -22,7 +30,10 @@ export function ProductImage({ alt, className, ...props }: ProductImageProps) {
 
 export function ProductCutout({ src, ...props }: ProductImageProps) {
   return (
-    <ProductImage {...props} src={`/cutout?photo=${encodeURIComponent(src)}`} />
+    <ProductImage
+      {...props}
+      src={src && `/cutout?photo=${encodeURIComponent(src)}`}
+    />
   );
 }
 

@@ -13,6 +13,7 @@
   },
   "navigation": {
     "promos": "Promo's",
+    "search": "Zoeken",
     "lists": "Mijn lijstjes"
   },
   "site-header": {
@@ -61,30 +62,63 @@
     },
     "search": {
       "label": "Zoek in deze promo's",
-      "placeholder": "Zoek een promo",
-      "clear": "Zoekopdracht wissen"
-    },
-    "aisles": {
-      "title": "Afdeling",
-      "other": "Overige",
-      "chosen-count": "{count, number} gekozen",
-      "close": "Sluiten",
-      "clear": "Wissen",
-      "show": "Toon {count, plural, one {# promo} other {# promo's}}",
-      "remove": "{aisle} niet meer tonen",
-      "clear-all": "Alles wissen"
+      "placeholder": "Zoek een promo"
     },
     "results": {
       "count": "{count, plural, one {# promo} other {# promo's}}",
       "sorted": "met de grootste korting eerst",
       "since": "sinds {since, date, ::EEEEdMMMM}",
       "for": "voor “{search}”",
-      "more": "Toon nog {count, plural, one {# promo} other {# promo's}}",
-      "shown": "{shown, number} van {total, number} getoond",
       "none": "Hier vinden we geen promo's voor.",
       "not-found": "Niet gevonden wat je zocht?",
       "search-all": "Zoek “{search}” in alle producten"
     }
+  },
+  "search-page": {
+    "title": "Wat zoek je?",
+    "meta-title": "Zoek een product",
+    "description": "Zoek een product van Colruyt en bekijk wat het vandaag kost en of het in promo is.",
+    "search": {
+      "label": "Zoek een product",
+      "placeholder": "cola zero",
+      "placeholder-aisle": "Zoek in {aisle}"
+    },
+    "tabs": {
+      "label": "Welke producten",
+      "all": "Alle",
+      "promos": "In promo"
+    },
+    "aisles-title": "Of kijk per afdeling",
+    "results": {
+      "count": "{count, plural, one {# product} other {# producten}}",
+      "count-promos": "{count, plural, one {# product} other {# producten}} in promo",
+      "for": "voor “{search}”",
+      "none-in-aisles": "Hier vinden we niets.",
+      "search-all-aisles": "Zoek “{search}” in alle afdelingen"
+    },
+    "nothing-found": {
+      "title": "Geen “{search}” in {store}",
+      "text": "Kijk of het juist geschreven is, of probeer een korter woord. We zoeken enkel in wat jouw winkel verkoopt."
+    }
+  },
+  "aisles": {
+    "title": "Afdeling",
+    "other": "Overige",
+    "chosen-count": "{count, number} gekozen",
+    "close": "Sluiten",
+    "clear": "Wissen",
+    "show-promos": "Toon {count, plural, one {# promo} other {# promo's}}",
+    "show-products": "Toon {count, plural, one {# product} other {# producten}}",
+    "remove": "{aisle} niet meer tonen",
+    "clear-all": "Alles wissen"
+  },
+  "search-field": {
+    "clear": "Zoekopdracht wissen"
+  },
+  "show-more": {
+    "promos": "Toon nog {count, plural, one {# promo} other {# promo's}}",
+    "products": "Toon nog {count, plural, one {# product} other {# producten}}",
+    "shown": "{shown, number} van {total, number} getoond"
   },
   "search-form": {
     "label": "Zoek een product",
@@ -100,6 +134,9 @@
     "from-pieces": "vanaf {quantity, number}",
     "from-kilos": "vanaf {quantity, number} kg",
     "usual-price": "gewoonlijk"
+  },
+  "product-image": {
+    "no-photo": "Geen foto"
   },
   "example-list": {
     "title": "Weekboodschappen",

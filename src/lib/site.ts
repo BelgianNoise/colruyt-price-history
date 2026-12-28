@@ -10,5 +10,6 @@ export const STORE_COOKIE = "winkel";
 
 export const NAVIGATION = [
   { key: "promos", href: "/promos" },
+  { key: "search", href: "/zoeken" },
   { key: "lists", href: "/lijstjes" },
 ] as const;
