@@ -19,11 +19,11 @@ export async function getStores(): Promise<Store[]> {
   "use cache";
   cacheLife("prices");
   return query<Store>(`
-    SELECT s.place_id AS id, s.name, s.street, s.postal_code AS "postalCode", s.city, s.latitude, s.longitude, s.enabled,
+    SELECT s.place_id AS id, coalesce(settings.display_name, s.name) AS name, s.street, s.postal_code AS "postalCode", s.city, s.latitude, s.longitude, s.enabled,
            coalesce(settings.show_on_map, false) AS "showOnMap"
     FROM scraper.store s
     LEFT JOIN site.store_settings settings ON settings.place_id = s.place_id
-    ORDER BY s.name`);
+    ORDER BY name`);
 }
 
 export async function getEnabledStores(): Promise<Store[]> {

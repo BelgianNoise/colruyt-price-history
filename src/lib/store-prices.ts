@@ -12,8 +12,10 @@ export async function getStorePrices(productId: string): Promise<StorePrice[]> {
   "use cache";
   cacheLife("prices");
   return query<StorePrice>(
-    `SELECT s.place_id AS "storeId", s.name AS "storeName", latest.basic_price::float AS price
+    `SELECT s.place_id AS "storeId", coalesce(settings.display_name, s.name) AS "storeName",
+            latest.basic_price::float AS price
      FROM scraper.store s
+     LEFT JOIN site.store_settings settings ON settings.place_id = s.place_id
      LEFT JOIN products.best_price b ON b.place_id = s.place_id AND b.product_id = $1
      LEFT JOIN LATERAL (
        SELECT basic_price
@@ -23,7 +25,7 @@ export async function getStorePrices(productId: string): Promise<StorePrice[]> {
        LIMIT 1
      ) latest ON true
      WHERE s.enabled
-     ORDER BY s.name`,
+     ORDER BY "storeName"`,
     [productId],
   );
 }
