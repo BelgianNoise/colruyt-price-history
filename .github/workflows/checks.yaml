@@ -62,6 +62,7 @@ jobs:
           -f schemas_orchestrator.sql
           -f schemas_products.sql
           -f best_prices.sql
+          -f schemas_site.sql
 
       - uses: actions/setup-node@v7
         with:
