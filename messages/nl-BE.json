@@ -139,6 +139,11 @@
       "own-store": "{store}, jouw winkel",
       "not-sold": "Niet te koop"
     },
+    "past-promotions": {
+      "title": "Vorige promo's",
+      "period": "In {store}, tot een jaar terug.",
+      "unknown-discount": "Korting onbekend"
+    },
     "not-sold": {
       "title": "Niet te koop in {store}",
       "title-no-longer": "Niet meer te koop in {store}",

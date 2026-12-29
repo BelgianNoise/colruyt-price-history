@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { PastPromotions } from "@/components/product-page/past-promotions";
 import { PriceHistory } from "@/components/product-page/price-history";
 import { ProductHeading } from "@/components/product-page/product-heading";
 import { StorePrices } from "@/components/product-page/store-prices";
 import { formatProductName } from "@/lib/format";
 import { getPriceHistory } from "@/lib/price-history";
 import { getProductDetails, type ProductDetails } from "@/lib/product-details";
-import { getProductPromotions } from "@/lib/product-promotions";
+import {
+  getPastPromotions,
+  getProductPromotions,
+} from "@/lib/product-promotions";
 import { getStorePrices } from "@/lib/store-prices";
 import { getStoreOrDefault, type Store } from "@/lib/stores";
 
@@ -46,11 +50,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { store, product } = await readProduct(params);
-  const [promotions, priceHistory, storePrices] = await Promise.all([
-    getProductPromotions(store.id, product.id),
-    getPriceHistory(store.id, product.id),
-    getStorePrices(product.id),
-  ]);
+  const [promotions, pastPromotions, priceHistory, storePrices] =
+    await Promise.all([
+      getProductPromotions(store.id, product.id),
+      getPastPromotions(store.id, product.id),
+      getPriceHistory(store.id, product.id),
+      getStorePrices(product.id),
+    ]);
   return (
     <>
       <ProductHeading
@@ -60,11 +66,14 @@ export default async function ProductPage({ params }: Props) {
         storeName={store.name}
       />
       <PriceHistory points={priceHistory} storeName={store.name} />
-      <StorePrices
-        storePrices={storePrices}
-        ownStoreId={store.id}
-        isWeightArticle={product.isWeightArticle}
-      />
+      <div className="wrap grid gap-12 py-12 empty:hidden sm:py-16 lg:grid-cols-2 lg:gap-14">
+        <StorePrices
+          storePrices={storePrices}
+          ownStoreId={store.id}
+          isWeightArticle={product.isWeightArticle}
+        />
+        <PastPromotions promotions={pastPromotions} storeName={store.name} />
+      </div>
     </>
   );
 }
