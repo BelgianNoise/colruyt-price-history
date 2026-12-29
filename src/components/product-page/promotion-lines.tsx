@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { DealCondition } from "@/components/deal-condition";
 import { PromotionTiers } from "@/components/product-page/promotion-tiers";
@@ -39,7 +40,17 @@ export function PromotionLines({
             <PromotionTiers tiers={promotion.tiers} />,
           </span>{" "}
           {t("until", { day: new Date(promotion.endDay) })}{" "}
-          {t("product-count", { count: promotion.otherProductIds.length + 1 })}
+          {t.rich("product-count", {
+            count: promotion.otherProductIds.length + 1,
+            link: (text) => (
+              <Link
+                href={`/promo/${promotion.id}`}
+                className="font-extrabold text-brand-text underline underline-offset-3"
+              >
+                {text}
+              </Link>
+            ),
+          })}
         </p>
       ))}
     </div>

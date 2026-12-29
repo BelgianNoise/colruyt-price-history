@@ -19,6 +19,7 @@ import {
 import { getPromos } from "@/lib/promos";
 import { getStoreOrDefault } from "@/lib/stores";
 
+export const ensureStatic = "navigation";
 export const instant = false;
 
 type Props = PageProps<"/[store]/promos/[filters]">;

@@ -3,8 +3,8 @@ import { SiteHeader } from "@/components/site-header";
 import { StorePickerProvider } from "@/components/store-picker/store-picker";
 import { getEnabledStores, getStoreOrDefault } from "@/lib/stores";
 
-// Fully static pages, so there is no loading state to show while the store is read.
-export const ensureStatic = "navigation";
+// Static pages, so there is no loading state to show while the store is read.
+export const ensureStatic = "prefetch";
 export const instant = false;
 
 export async function generateStaticParams() {

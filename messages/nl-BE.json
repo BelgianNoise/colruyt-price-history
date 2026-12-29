@@ -125,7 +125,7 @@
       "discount": "{percent, number, integer}% korting",
       "or-discount": " of {percent, number, integer}%",
       "until": "nog tot en met {day, date, ::EEEEdMMMMyyyy}.",
-      "product-count": "{count, plural, one {Geldt alleen voor dit product.} other {Geldt voor # producten.}}",
+      "product-count": "{count, plural, one {Geldt alleen voor dit product.} other {<link>Geldt voor # producten</link>.}}",
       "quantity-price": "de hoeveelheidsprijs van Colruyt.",
       "on-top": "De korting hieronder komt daar nog bovenop."
     },
@@ -143,6 +143,10 @@
       "title": "Vorige promo's",
       "period": "In {store}, tot een jaar terug.",
       "unknown-discount": "Korting onbekend"
+    },
+    "same-promotion": {
+      "title": "Ook in deze promo",
+      "link": "Alle {count, number} producten in deze promo"
     },
     "not-sold": {
       "title": "Niet te koop in {store}",
