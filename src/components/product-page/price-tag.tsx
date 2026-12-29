@@ -2,26 +2,30 @@ import { useTranslations } from "next-intl";
 import { DealCondition } from "@/components/deal-condition";
 import { DiscountBadge } from "@/components/discount-badge";
 import { PriceTagRow } from "@/components/product-page/price-tag-row";
+import { PromotionLines } from "@/components/product-page/promotion-lines";
 import { formatEuro, formatUnitPrice } from "@/lib/format";
 import type { ProductPrice } from "@/lib/product-details";
+import type { ProductPromotion } from "@/lib/product-promotions";
 import { cn } from "@/lib/utils";
 
 export function PriceTag({
   price,
   isWeightArticle,
+  promotions,
 }: {
   price: ProductPrice;
   isWeightArticle: boolean;
+  promotions: ProductPromotion[];
 }) {
   const t = useTranslations("product-page.price");
   const { best, minQuantity, single, usual, percentOff, perUnit, unit } = price;
   const isDeal = percentOff !== null;
 
   let singleLabel = t("without-promo");
-  if (minQuantity !== null && isWeightArticle) {
-    singleLabel = t("less-than-kilos", { quantity: minQuantity });
+  if (isWeightArticle) {
+    singleLabel = t("per-kilo");
   } else if (minQuantity !== null && minQuantity > 1) {
-    singleLabel = t("one-piece");
+    singleLabel = t("per-piece");
   }
 
   return (
@@ -69,6 +73,11 @@ export function PriceTag({
           )}
         </dl>
       </div>
+      <PromotionLines
+        quantityPrice={price.quantityPrice}
+        isWeightArticle={isWeightArticle}
+        promotions={promotions}
+      />
     </div>
   );
 }

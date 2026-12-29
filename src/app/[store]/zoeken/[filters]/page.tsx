@@ -6,7 +6,7 @@ import { AisleList } from "@/components/product-filters/aisle-list";
 import { AisleSheet } from "@/components/product-filters/aisle-sheet";
 import { SelectedAisles } from "@/components/product-filters/selected-aisles";
 import { ShowMore } from "@/components/product-filters/show-more";
-import { ProductList } from "@/components/product-list";
+import { ProductSection } from "@/components/product-section";
 import { AisleGrid } from "@/components/search/aisle-grid";
 import { SearchTabs } from "@/components/search/search-tabs";
 import { getAisles } from "@/lib/aisles";
@@ -116,7 +116,11 @@ export default async function SearchPage({ params }: Props) {
             <AisleSheet page="/zoeken" aisles={aisles} filters={filters} />
             <SelectedAisles page="/zoeken" aisles={aisles} filters={filters} />
           </div>
-          <ProductList products={products} />
+          <ProductSection
+            layout="grid-responsive"
+            products={products}
+            className="p-0 sm:p-0"
+          />
           <ShowMore
             page="/zoeken"
             filters={filters}

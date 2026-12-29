@@ -7,12 +7,15 @@ import { PriceTag } from "@/components/product-page/price-tag";
 import { ProductBreadcrumb } from "@/components/product-page/product-breadcrumb";
 import { formatProductName } from "@/lib/format";
 import type { ProductDetails } from "@/lib/product-details";
+import type { ProductPromotion } from "@/lib/product-promotions";
 
 export function ProductHeading({
   product,
+  promotions,
   storeName,
 }: {
   product: ProductDetails;
+  promotions: ProductPromotion[];
   storeName: string;
 }) {
   const t = useTranslations("product-page");
@@ -41,6 +44,7 @@ export function ProductHeading({
             <PriceTag
               price={product.price}
               isWeightArticle={product.isWeightArticle}
+              promotions={promotions}
             />
           ) : (
             <NotSoldHere

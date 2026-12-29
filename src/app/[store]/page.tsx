@@ -4,10 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { ExampleListCard } from "@/components/example-list-card";
 import { PillLink } from "@/components/pill-button";
 import { Podium } from "@/components/podium";
-import { ProductCard } from "@/components/product-card";
-import { ProductRow } from "@/components/product-row";
+import { ProductSection } from "@/components/product-section";
 import { SearchForm } from "@/components/search-form";
-import { SectionHeading } from "@/components/section-heading";
 import { countDeals, getBiggestDeals, getNewDeals } from "@/lib/deals";
 import { getStoreOrDefault } from "@/lib/stores";
 
@@ -21,7 +19,7 @@ export default async function LandingPage({ params }: PageProps<"/[store]">) {
   const t = await getTranslations("landing-page");
   const { id: storeId } = await getStoreOrDefault((await params).store);
   const [biggestDeals, dealCount, newDeals] = await Promise.all([
-    getBiggestDeals(storeId, 7),
+    getBiggestDeals(storeId, 12),
     countDeals(storeId),
     getNewDeals(storeId, 6),
   ]);
@@ -46,21 +44,18 @@ export default async function LandingPage({ params }: PageProps<"/[store]">) {
       </section>
 
       {newDeals && (
-        <section className="wrap py-12 sm:py-16">
-          <SectionHeading
-            title={t("new-deals.title")}
-            subtitle={t("new-deals.subtitle", {
+        <ProductSection
+          heading={{
+            title: t("new-deals.title"),
+            subtitle: t("new-deals.subtitle", {
               since: new Date(newDeals.since),
-            })}
-            linkLabel={t("new-deals.link", { count: newDeals.count })}
-            href="/promos?view=new"
-          />
-          <div className="grid gap-px overflow-hidden rounded border bg-border lg:grid-cols-2">
-            {newDeals.deals.map((deal) => (
-              <ProductRow key={deal.id} product={deal} />
-            ))}
-          </div>
-        </section>
+            }),
+            linkLabel: t("new-deals.link", { count: newDeals.count }),
+            href: "/promos?view=new",
+          }}
+          layout="grid-rows"
+          products={newDeals.deals}
+        />
       )}
 
       <section className="bg-brand-soft">
@@ -79,25 +74,17 @@ export default async function LandingPage({ params }: PageProps<"/[store]">) {
         </div>
       </section>
 
-      {otherDeals.length > 0 && (
-        <section className="wrap py-12 sm:pt-16 sm:pb-20">
-          <SectionHeading
-            title={t("biggest-deals.title")}
-            subtitle={t("biggest-deals.subtitle")}
-            linkLabel={t("biggest-deals.link", { count: dealCount })}
-            href="/promos"
-          />
-          <div className="-mx-4 flex snap-x gap-4 overflow-x-auto pr-4 pb-1 pl-6 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4.5 sm:overflow-visible sm:p-0 lg:grid-cols-4">
-            {otherDeals.map((deal) => (
-              <ProductCard
-                key={deal.id}
-                product={deal}
-                className="w-63 flex-none snap-center sm:w-auto"
-              />
-            ))}
-          </div>
-        </section>
-      )}
+      <ProductSection
+        heading={{
+          title: t("biggest-deals.title"),
+          subtitle: t("biggest-deals.subtitle"),
+          linkLabel: t("biggest-deals.link", { count: dealCount }),
+          href: "/promos",
+        }}
+        layout="horizontal-scrolling-cards"
+        products={otherDeals}
+        className="sm:pb-20"
+      />
     </>
   );
 }
