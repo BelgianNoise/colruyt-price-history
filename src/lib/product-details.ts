@@ -20,11 +20,16 @@ export type LastSale = { day: string; price: number };
 export type ProductDetails = {
   id: string;
   brand: string;
+  fullBrandName: string; // "Ben & Jerry's", brand is "B&J"
   name: string;
   content: string;
   image: string | null;
   isWeightArticle: boolean;
   articleNumber: string;
+  countryOfOrigin: string;
+  alcoholVolume: string;
+  isBio: boolean;
+  isPrivateLabel: boolean;
   aisle: { id: string; name: string };
   price: ProductPrice | null; // null: the store doesn't sell it today
   lastSale: LastSale | null; // null: still sold, or never sold in the store
@@ -39,7 +44,11 @@ export async function getProductDetails(
   const [product] = await query<ProductDetails>(
     `SELECT p.id, p.brand, p.name, p.content, ${PRODUCT_IMAGE} AS image,
             p.is_weight_article AS "isWeightArticle",
+            coalesce(nullif(p.seo_brand, ''), p.brand) AS "fullBrandName",
             p.commercial_article_number AS "articleNumber",
+            p.country_of_origin AS "countryOfOrigin",
+            p.alcohol_volume AS "alcoholVolume",
+            p.is_bio AS "isBio", p.is_private_label AS "isPrivateLabel",
             json_build_object(
               'id', coalesce(nullif(p.top_category_id, ''), 'other'),
               'name', p.top_category_name

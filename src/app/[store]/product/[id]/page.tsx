@@ -9,6 +9,7 @@ import { SamePromotionLoader } from "@/components/product-page/loaders/same-prom
 import { SimilarProductsLoader } from "@/components/product-page/loaders/similar-products-loader";
 import { StorePricesLoader } from "@/components/product-page/loaders/store-prices-loader";
 import { PriceHistorySkeleton } from "@/components/product-page/price-history-skeleton";
+import { ProductFacts } from "@/components/product-page/product-facts";
 import { ProductHeadingSkeleton } from "@/components/product-page/product-heading-skeleton";
 import { SectionSkeleton } from "@/components/product-page/section-skeleton";
 import { formatProductName } from "@/lib/format";
@@ -72,6 +73,7 @@ export default async function ProductPage({ params }: Props) {
       <Suspense>
         <SimilarProductsLoader store={store} productId={product.id} />
       </Suspense>
+      <ProductFacts product={product} />
     </>
   );
 }
