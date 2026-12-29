@@ -6,6 +6,7 @@ import { PastPromotionsLoader } from "@/components/product-page/loaders/past-pro
 import { PriceHistoryLoader } from "@/components/product-page/loaders/price-history-loader";
 import { ProductHeadingLoader } from "@/components/product-page/loaders/product-heading-loader";
 import { SamePromotionLoader } from "@/components/product-page/loaders/same-promotion-loader";
+import { SimilarProductsLoader } from "@/components/product-page/loaders/similar-products-loader";
 import { StorePricesLoader } from "@/components/product-page/loaders/store-prices-loader";
 import { PriceHistorySkeleton } from "@/components/product-page/price-history-skeleton";
 import { ProductHeadingSkeleton } from "@/components/product-page/product-heading-skeleton";
@@ -67,6 +68,9 @@ export default async function ProductPage({ params }: Props) {
       </div>
       <Suspense>
         <SamePromotionLoader store={store} productId={product.id} />
+      </Suspense>
+      <Suspense>
+        <SimilarProductsLoader store={store} productId={product.id} />
       </Suspense>
     </>
   );
