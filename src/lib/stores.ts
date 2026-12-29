@@ -12,15 +12,18 @@ export type Store = {
   latitude: number;
   longitude: number;
   enabled: boolean; // false: we don't scrape this store
+  showOnMap: boolean; // false: only a small dot on the map
 };
 
 export async function getStores(): Promise<Store[]> {
   "use cache";
   cacheLife("prices");
   return query<Store>(`
-    SELECT place_id AS id, name, street, postal_code AS "postalCode", city, latitude, longitude, enabled
-    FROM scraper.store
-    ORDER BY name`);
+    SELECT s.place_id AS id, s.name, s.street, s.postal_code AS "postalCode", s.city, s.latitude, s.longitude, s.enabled,
+           coalesce(settings.show_on_map, false) AS "showOnMap"
+    FROM scraper.store s
+    LEFT JOIN site.store_settings settings ON settings.place_id = s.place_id
+    ORDER BY s.name`);
 }
 
 export async function getEnabledStores(): Promise<Store[]> {
