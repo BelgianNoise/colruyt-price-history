@@ -20,6 +20,7 @@ import {
 import { getProducts } from "@/lib/products";
 import { getStoreOrDefault } from "@/lib/stores";
 
+export const ensureStatic = "navigation";
 export const instant = false;
 
 type Props = PageProps<"/[store]/zoeken/[filters]">;

@@ -1,5 +1,6 @@
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 export function SectionHeading({
   title,
@@ -8,7 +9,7 @@ export function SectionHeading({
   href,
 }: {
   title: string;
-  subtitle: string;
+  subtitle: ReactNode;
   linkLabel: string;
   href: string;
 }) {

@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { PastPromotions } from "@/components/product-page/past-promotions";
-import { PriceHistory } from "@/components/product-page/price-history";
-import { ProductHeading } from "@/components/product-page/product-heading";
-import { StorePrices } from "@/components/product-page/store-prices";
+import { Suspense } from "react";
+import { PastPromotionsLoader } from "@/components/product-page/loaders/past-promotions-loader";
+import { PriceHistoryLoader } from "@/components/product-page/loaders/price-history-loader";
+import { ProductHeadingLoader } from "@/components/product-page/loaders/product-heading-loader";
+import { SamePromotionLoader } from "@/components/product-page/loaders/same-promotion-loader";
+import { StorePricesLoader } from "@/components/product-page/loaders/store-prices-loader";
+import { PriceHistorySkeleton } from "@/components/product-page/price-history-skeleton";
+import { ProductHeadingSkeleton } from "@/components/product-page/product-heading-skeleton";
+import { SectionSkeleton } from "@/components/product-page/section-skeleton";
 import { formatProductName } from "@/lib/format";
-import { getPriceHistory } from "@/lib/price-history";
 import { getProductDetails, type ProductDetails } from "@/lib/product-details";
-import {
-  getPastPromotions,
-  getProductPromotions,
-} from "@/lib/product-promotions";
-import { getStorePrices } from "@/lib/store-prices";
 import { getStoreOrDefault, type Store } from "@/lib/stores";
 
 export const instant = false;
@@ -50,30 +49,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { store, product } = await readProduct(params);
-  const [promotions, pastPromotions, priceHistory, storePrices] =
-    await Promise.all([
-      getProductPromotions(store.id, product.id),
-      getPastPromotions(store.id, product.id),
-      getPriceHistory(store.id, product.id),
-      getStorePrices(product.id),
-    ]);
   return (
     <>
-      <ProductHeading
-        product={product}
-        promotions={promotions}
-        storePrices={storePrices}
-        storeName={store.name}
-      />
-      <PriceHistory points={priceHistory} storeName={store.name} />
+      <Suspense fallback={<ProductHeadingSkeleton />}>
+        <ProductHeadingLoader store={store} product={product} />
+      </Suspense>
+      <Suspense fallback={<PriceHistorySkeleton />}>
+        <PriceHistoryLoader store={store} productId={product.id} />
+      </Suspense>
       <div className="wrap grid gap-12 py-12 empty:hidden sm:py-16 lg:grid-cols-2 lg:gap-14">
-        <StorePrices
-          storePrices={storePrices}
-          ownStoreId={store.id}
-          isWeightArticle={product.isWeightArticle}
-        />
-        <PastPromotions promotions={pastPromotions} storeName={store.name} />
+        <Suspense fallback={<SectionSkeleton />}>
+          <StorePricesLoader store={store} product={product} />
+        </Suspense>
+        <Suspense>
+          <PastPromotionsLoader store={store} productId={product.id} />
+        </Suspense>
       </div>
+      <Suspense>
+        <SamePromotionLoader store={store} productId={product.id} />
+      </Suspense>
     </>
   );
 }

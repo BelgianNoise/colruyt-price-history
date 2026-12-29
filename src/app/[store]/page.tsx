@@ -9,6 +9,7 @@ import { SearchForm } from "@/components/search-form";
 import { countDeals, getBiggestDeals, getNewDeals } from "@/lib/deals";
 import { getStoreOrDefault } from "@/lib/stores";
 
+export const ensureStatic = "navigation";
 export const instant = false;
 
 export const metadata: Metadata = {
