@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PriceHistory } from "@/components/product-page/price-history";
 import { ProductHeading } from "@/components/product-page/product-heading";
+import { StorePrices } from "@/components/product-page/store-prices";
 import { formatProductName } from "@/lib/format";
 import { getPriceHistory } from "@/lib/price-history";
 import { getProductDetails, type ProductDetails } from "@/lib/product-details";
 import { getProductPromotions } from "@/lib/product-promotions";
+import { getStorePrices } from "@/lib/store-prices";
 import { getStoreOrDefault, type Store } from "@/lib/stores";
 
 export const instant = false;
@@ -44,18 +46,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { store, product } = await readProduct(params);
-  const [promotions, priceHistory] = await Promise.all([
+  const [promotions, priceHistory, storePrices] = await Promise.all([
     getProductPromotions(store.id, product.id),
     getPriceHistory(store.id, product.id),
+    getStorePrices(product.id),
   ]);
   return (
     <>
       <ProductHeading
         product={product}
         promotions={promotions}
+        storePrices={storePrices}
         storeName={store.name}
       />
       <PriceHistory points={priceHistory} storeName={store.name} />
+      <StorePrices
+        storePrices={storePrices}
+        ownStoreId={store.id}
+        isWeightArticle={product.isWeightArticle}
+      />
     </>
   );
 }

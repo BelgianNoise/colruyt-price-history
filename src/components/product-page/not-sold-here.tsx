@@ -1,21 +1,20 @@
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 import { StorePickerButton } from "@/components/store-picker/store-picker";
 import { formatEuro } from "@/lib/format";
 import type { LastSale } from "@/lib/product-details";
-import { getStorePrices } from "@/lib/store-prices";
+import type { StorePrice } from "@/lib/store-prices";
 
-export async function NotSoldHere({
-  productId,
+export function NotSoldHere({
+  storePrices,
   storeName,
   lastSale,
 }: {
-  productId: string;
+  storePrices: StorePrice[];
   storeName: string;
   lastSale: LastSale | null;
 }) {
-  const t = await getTranslations("product-page.not-sold");
-  const stores = await getStorePrices(productId);
-  const prices = stores.flatMap(({ price }) => price ?? []);
+  const t = useTranslations("product-page.not-sold");
+  const prices = storePrices.flatMap(({ price }) => price ?? []);
   const isSoldElsewhere = prices.length > 0;
   return (
     <div className="rounded bg-card p-4.5 sm:p-8">
@@ -26,7 +25,7 @@ export async function NotSoldHere({
         {isSoldElsewhere
           ? t("elsewhere", {
               count: prices.length,
-              total: stores.length,
+              total: storePrices.length,
               price: formatEuro(Math.min(...prices)),
             })
           : t("nowhere")}

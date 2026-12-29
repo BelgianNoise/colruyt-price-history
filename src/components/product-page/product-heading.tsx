@@ -8,14 +8,17 @@ import { ProductBreadcrumb } from "@/components/product-page/product-breadcrumb"
 import { formatProductName } from "@/lib/format";
 import type { ProductDetails } from "@/lib/product-details";
 import type { ProductPromotion } from "@/lib/product-promotions";
+import type { StorePrice } from "@/lib/store-prices";
 
 export function ProductHeading({
   product,
   promotions,
+  storePrices,
   storeName,
 }: {
   product: ProductDetails;
   promotions: ProductPromotion[];
+  storePrices: StorePrice[];
   storeName: string;
 }) {
   const t = useTranslations("product-page");
@@ -48,7 +51,7 @@ export function ProductHeading({
             />
           ) : (
             <NotSoldHere
-              productId={product.id}
+              storePrices={storePrices}
               storeName={storeName}
               lastSale={product.lastSale}
             />
