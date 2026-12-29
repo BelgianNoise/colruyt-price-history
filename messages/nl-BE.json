@@ -75,6 +75,11 @@
       "search-all": "Zoek “{search}” in alle producten"
     }
   },
+  "promo-page": {
+    "meta-title": "{percent, number, integer}% korting op {count, plural, one {# product} other {# producten}}",
+    "description": "Bekijk alle producten in deze promo van Colruyt, met hun gewone prijs en hun prijs in promo.",
+    "until": "Geldig tot en met {day, date, ::EEEEdMMMMyyyy}"
+  },
   "search-page": {
     "title": "Wat zoek je?",
     "meta-title": "Zoek een product",
@@ -155,6 +160,10 @@
       "nowhere": "Ook niet in de andere winkels die we volgen.",
       "last-sale": "Laatst te koop op {day, date, long}, voor {price}.",
       "choose-other-store": "Andere winkel kiezen"
+    },
+    "link-preview": {
+      "when": "{store}, {day, date, ::dMMMM}",
+      "no-price": "Elke prijs en elke promo, per winkel"
     },
     "view-at-colruyt": "Bekijk op colruyt.be"
   },

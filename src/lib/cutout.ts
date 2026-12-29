@@ -6,7 +6,6 @@ import {
   Channels,
   ImageMagick,
   MagickColors,
-  MagickFormat,
   Percentage,
   initializeImageMagick,
 } from "@imagemagick/magick-wasm";
@@ -20,7 +19,10 @@ const magickLoaded = readFile(
 
 // Colruyt's product photos have a white background. This makes the white around the
 // product transparent (not the white inside it) and trims what is left.
-export async function cutOutProduct(photo: ArrayBuffer) {
+export async function cutOutProduct(
+  photo: ArrayBuffer,
+  format: "WEBP" | "PNG" = "WEBP",
+) {
   await magickLoaded;
   return ImageMagick.read(new Uint8Array(photo), (image) => {
     image.borderColor = MagickColors.White;
@@ -32,6 +34,6 @@ export async function cutOutProduct(photo: ArrayBuffer) {
     image.resetPage();
     image.blur(0, 0.7, Channels.Alpha);
     image.quality = 88;
-    return image.write(MagickFormat.WebP, (webp) => new Uint8Array(webp));
+    return image.write(format, (cutout) => new Uint8Array(cutout));
   });
 }

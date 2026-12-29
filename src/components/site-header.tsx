@@ -3,9 +3,11 @@
 import { MapPinIcon, MenuIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { Suspense } from "react";
+import { CurrentSiteNavigation } from "@/components/current-site-navigation";
 import { Button } from "@/components/shadcn/button";
+import { SiteNavigation } from "@/components/site-navigation";
 import { StorePickerButton } from "@/components/store-picker/store-picker";
 import {
   DropdownMenu,
@@ -20,7 +22,6 @@ export function SiteHeader({ storeName }: { storeName: string }) {
   const t = useTranslations("site-header");
   const tNavigation = useTranslations("navigation");
   const tSite = useTranslations("site");
-  const page = useSelectedLayoutSegment();
   return (
     <header className="bg-brand">
       <div className="wrap flex min-h-17 items-center gap-x-8 sm:min-h-21">
@@ -32,18 +33,11 @@ export function SiteHeader({ storeName }: { storeName: string }) {
             className="h-10 w-auto sm:h-15"
           />
         </Link>
-        <nav aria-label={t("main-menu")} className="hidden gap-x-6 sm:flex">
-          {NAVIGATION.map(({ key, href }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={href === `/${page}` ? "page" : undefined}
-              className="flex min-h-11 items-center text-xl font-bold decoration-3 underline-offset-8 hover:underline aria-[current=page]:underline"
-            >
-              {tNavigation(key)}
-            </Link>
-          ))}
-        </nav>
+        {/* Reading the current page has to wait for the address. Without Suspense
+            the whole page would wait, and no placeholders would be shown. */}
+        <Suspense fallback={<SiteNavigation />}>
+          <CurrentSiteNavigation />
+        </Suspense>
         <StorePickerButton className="ml-auto min-w-0 text-lg sm:text-xl">
           <MapPinIcon className="size-5 flex-none" />
           <span className="truncate">
