@@ -132,6 +132,13 @@
     "price-history": {
       "title": "Prijsverloop"
     },
+    "store-prices": {
+      "title": "Prijs per winkel",
+      "per-piece": "Prijs van vandaag per stuk, zonder promo.",
+      "per-kilo": "Prijs van vandaag per kilo, zonder promo.",
+      "own-store": "{store}, jouw winkel",
+      "not-sold": "Niet te koop"
+    },
     "not-sold": {
       "title": "Niet te koop in {store}",
       "title-no-longer": "Niet meer te koop in {store}",
