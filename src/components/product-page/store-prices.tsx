@@ -19,7 +19,7 @@ export function StorePrices({
     .sort((a, b) => a - b);
   if (prices.length === 0) return null;
   return (
-    <section className="wrap py-12 sm:py-16">
+    <section>
       <h2 className="text-4xl sm:text-5xl">{t("title")}</h2>
       <p className="mt-2 text-muted-foreground sm:text-xl">
         {t(isWeightArticle ? "per-kilo" : "per-piece")}
