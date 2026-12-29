@@ -17,5 +17,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/((?!api/|cutout|opengraph-image|_next/|_vercel/|.*\\.).*)",
+  matcher: "/((?!api/|cutout|.*opengraph-image|_next/|_vercel/|.*\\.).*)",
 };

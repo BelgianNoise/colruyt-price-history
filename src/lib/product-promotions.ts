@@ -15,6 +15,12 @@ export type ProductPromotion = {
   otherProductIds: string[]; // in the same promotion, in this store
 };
 
+export type Promotion = {
+  endDay: string;
+  tiers: PromotionTier[];
+  productIds: string[]; // in this store
+};
+
 export type PastPromotion = {
   id: string;
   startDay: string;
@@ -76,4 +82,26 @@ export async function getPastPromotions(
      ORDER BY last_seen_at DESC`,
     [storeId, productId],
   );
+}
+
+export async function getRunningPromotion(
+  storeId: string,
+  promotionId: string,
+): Promise<Promotion | undefined> {
+  "use cache";
+  cacheLife("prices");
+  const [promotion] = await query<Promotion>(
+    `SELECT end_date::text AS "endDay", ${TIERS} AS tiers,
+            ARRAY(SELECT product_id
+                  FROM products.promotion_product
+                  WHERE promotion_id = promotion.id AND place_id = $1
+                    AND last_seen_at = (SELECT max(scraped_at) FROM products.price WHERE place_id = $1)
+            ) AS "productIds"
+     FROM products.promotion
+     JOIN products.promotion_benefit benefit ON benefit.promotion_id = promotion.id
+     WHERE promotion.id = $2 AND discount_percentage > 0 AND discount_percentage < 100
+     GROUP BY promotion.id`,
+    [storeId, promotionId],
+  );
+  return promotion?.productIds.length > 0 ? promotion : undefined;
 }
