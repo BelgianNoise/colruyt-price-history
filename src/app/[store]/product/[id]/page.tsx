@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { ProductHeading } from "@/components/product-page/product-heading";
 import { formatProductName } from "@/lib/format";
 import { getProductDetails, type ProductDetails } from "@/lib/product-details";
+import { getProductPromotions } from "@/lib/product-promotions";
 import { getStoreOrDefault, type Store } from "@/lib/stores";
 
 export const instant = false;
@@ -41,5 +42,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { store, product } = await readProduct(params);
-  return <ProductHeading product={product} storeName={store.name} />;
+  const promotions = await getProductPromotions(store.id, product.id);
+  return (
+    <ProductHeading
+      product={product}
+      promotions={promotions}
+      storeName={store.name}
+    />
+  );
 }

@@ -5,7 +5,7 @@ import { AisleList } from "@/components/product-filters/aisle-list";
 import { AisleSheet } from "@/components/product-filters/aisle-sheet";
 import { SelectedAisles } from "@/components/product-filters/selected-aisles";
 import { ShowMore } from "@/components/product-filters/show-more";
-import { ProductList } from "@/components/product-list";
+import { ProductSection } from "@/components/product-section";
 import { PromosSummary } from "@/components/promos/promos-summary";
 import { SearchAllProducts } from "@/components/promos/search-all-products";
 import {
@@ -68,7 +68,11 @@ export default async function PromosPage({ params }: Props) {
           <PromosSummary filters={filters} total={total} newSince={newSince} />
           <SelectedAisles page="/promos" aisles={aisles} filters={filters} />
         </div>
-        <ProductList products={promos} />
+        <ProductSection
+          layout="grid-responsive"
+          products={promos}
+          className="p-0 sm:p-0"
+        />
         <ShowMore
           page="/promos"
           filters={filters}

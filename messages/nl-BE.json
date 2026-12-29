@@ -109,8 +109,8 @@
       "all-aisles": "Alle afdelingen"
     },
     "price": {
-      "one-piece": "1 stuk",
-      "less-than-kilos": "Minder dan {quantity, number} kg",
+      "per-piece": "Per stuk",
+      "per-kilo": "Per kilo",
       "without-promo": "Zonder promo",
       "average-30-days": "Gemiddeld 30 dagen",
       "per-unit": {
@@ -120,6 +120,14 @@
         "D": "Per dosis",
         "M": "Per meter"
       }
+    },
+    "promotions": {
+      "discount": "{percent, number, integer}% korting",
+      "or-discount": " of {percent, number, integer}%",
+      "until": "nog tot en met {day, date, ::EEEEdMMMMyyyy}.",
+      "product-count": "{count, plural, one {Geldt alleen voor dit product.} other {Geldt voor # producten.}}",
+      "quantity-price": "de hoeveelheidsprijs van Colruyt.",
+      "on-top": "De korting hieronder komt daar nog bovenop."
     },
     "not-sold": {
       "title": "Niet te koop in {store}",
@@ -165,6 +173,10 @@
     "from-pieces-with-unit": "vanaf {quantity, number} stuks",
     "from-kilos": "vanaf {quantity, number} kg",
     "usual-price": "gewoonlijk"
+  },
+  "product-scroller": {
+    "previous": "Vorige producten",
+    "next": "Volgende producten"
   },
   "product-image": {
     "no-photo": "Geen foto"
