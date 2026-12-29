@@ -129,6 +129,9 @@
       "quantity-price": "de hoeveelheidsprijs van Colruyt.",
       "on-top": "De korting hieronder komt daar nog bovenop."
     },
+    "price-history": {
+      "title": "Prijsverloop"
+    },
     "not-sold": {
       "title": "Niet te koop in {store}",
       "title-no-longer": "Niet meer te koop in {store}",
@@ -173,6 +176,28 @@
     "from-pieces-with-unit": "vanaf {quantity, number} stuks",
     "from-kilos": "vanaf {quantity, number} kg",
     "usual-price": "gewoonlijk"
+  },
+  "price-chart": {
+    "period": "Periode",
+    "periods": {
+      "month": "1 maand",
+      "half-year": "6 maanden",
+      "year": "1 jaar",
+      "all": "Alles"
+    },
+    "short-periods": {
+      "month": "1 mnd",
+      "half-year": "6 mnd",
+      "year": "1 jaar",
+      "all": "Alles"
+    },
+    "summary": {
+      "range": "In {store} in deze periode: laagste {lowest}, hoogste {highest}.",
+      "one-price": "In {store} in deze periode altijd {price}.",
+      "not-sold": "In deze periode niet te koop in {store}."
+    },
+    "lowest": "Goedkoopste winkel",
+    "highest": "Duurste winkel"
   },
   "product-scroller": {
     "previous": "Vorige producten",
