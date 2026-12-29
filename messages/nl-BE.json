@@ -153,6 +153,9 @@
       "title": "Ook in deze promo",
       "link": "Alle {count, number} producten in deze promo"
     },
+    "similar-products": {
+      "title": "Lijkt hierop"
+    },
     "not-sold": {
       "title": "Niet te koop in {store}",
       "title-no-longer": "Niet meer te koop in {store}",

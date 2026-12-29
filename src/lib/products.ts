@@ -187,18 +187,25 @@ export async function getProducts(
   };
 }
 
+// The columns of the type Product.
+export const PRODUCT_COLUMNS = `
+  p.id, p.brand, p.name, p.content, ${PRODUCT_IMAGE} AS image,
+  p.is_weight_article AS "isWeightArticle",
+  b.best_price::float8 AS price, b.min_quantity::float8 AS "minQuantity", b.unit,
+  a.average_30_days::float8 AS "usualPrice",
+  CASE WHEN b.percent_below_average > 5
+       THEN b.percent_below_average::float8 END AS "percentOff"`;
+
+export const PRODUCT_TABLES = `
+  products.best_price b
+  JOIN products.product p ON p.id = b.product_id
+  JOIN products.average_price a USING (place_id, product_id)`;
+
 // $1 is the store, $2 how many products.
 export function biggestDiscountQuery(where: string) {
   return `
-    SELECT p.id, p.brand, p.name, p.content, ${PRODUCT_IMAGE} AS image,
-           p.is_weight_article AS "isWeightArticle",
-           b.best_price::float8 AS price, b.min_quantity::float8 AS "minQuantity", b.unit,
-           a.average_30_days::float8 AS "usualPrice",
-           CASE WHEN b.percent_below_average > 5
-                THEN b.percent_below_average::float8 END AS "percentOff"
-    FROM products.best_price b
-    JOIN products.product p ON p.id = b.product_id
-    JOIN products.average_price a USING (place_id, product_id)
+    SELECT ${PRODUCT_COLUMNS}
+    FROM ${PRODUCT_TABLES}
     WHERE b.place_id = $1 AND ${where}
     ORDER BY b.percent_below_average DESC, p.id
     LIMIT $2`;
