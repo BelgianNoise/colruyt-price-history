@@ -156,6 +156,20 @@
     "similar-products": {
       "title": "Lijkt hierop"
     },
+    "facts": {
+      "title": "Over dit product",
+      "brand": "Merk",
+      "aisle": "Afdeling",
+      "country": "Land van herkomst",
+      "content": "Inhoud",
+      "alcohol": "Alcohol",
+      "alcohol-volume": "{volume, number}%",
+      "bio": "Bio",
+      "private-label": "Huismerk van Colruyt",
+      "article-number": "Artikelnummer",
+      "yes": "Ja",
+      "no": "Nee"
+    },
     "not-sold": {
       "title": "Niet te koop in {store}",
       "title-no-longer": "Niet meer te koop in {store}",

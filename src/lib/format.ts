@@ -37,3 +37,13 @@ export function formatAisleName(name: string): string {
 export function formatProductName(brand: string, name: string): string {
   return [brand, name].filter(Boolean).join(" ");
 }
+
+// "CHINA (VOLKSREBUPLIEK)" becomes "China", "IJSLAND" becomes "IJsland"
+export function formatCountryName(name: string): string {
+  return name
+    .replace(/ \(.*/, "")
+    .toLowerCase()
+    .replace(/(?<!\p{L})(?!van |en )(ij|\p{L})/gu, (start) =>
+      start.toUpperCase(),
+    );
+}
