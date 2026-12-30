@@ -12,6 +12,16 @@ export async function countProducts(): Promise<number> {
   return count;
 }
 
+export async function getSoldProductIds(): Promise<string[]> {
+  "use cache";
+  cacheLife("prices");
+  const products = await query<{ id: string }>(`
+    SELECT DISTINCT product_id AS id
+    FROM products.best_price
+    ORDER BY id`);
+  return products.map(({ id }) => id);
+}
+
 export async function getLastPriceDay(
   storeId: string,
 ): Promise<string | null> {
