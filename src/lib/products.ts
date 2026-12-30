@@ -33,6 +33,7 @@ type ProductsQuery = {
   onlyDeals: boolean;
   dealsSince?: string | null;
   biggestDiscountFirst?: boolean;
+  productIds?: string[];
 };
 
 // A product without a photo has the address of a picture we can't reach.
@@ -47,6 +48,7 @@ export const PRODUCT_IMAGE = `
 //   $5 true to only show deals
 //   $6 the first day that counts as new, or null for all deals
 //   $7 true for the biggest discount first, false for the best match first
+//   $8 only these products, or null for all products
 const PRODUCTS_QUERY = `
   WITH
 
@@ -92,7 +94,7 @@ const PRODUCTS_QUERY = `
       p.search_text,
       length(p.search_text) - length(split_part(p.top_category_name, '/', 1))
     ) AS own_text
-    WHERE b.place_id = $1
+    WHERE b.place_id = $1 AND ($8::text[] IS NULL OR p.id = ANY ($8))
   ),
 
   -- Step 3: only when nothing matches, it is probably a typo. Then give each
@@ -162,6 +164,7 @@ export async function getProducts(
     onlyDeals,
     dealsSince = null,
     biggestDiscountFirst = false,
+    productIds,
   }: ProductsQuery,
 ): Promise<ProductsPage> {
   "use cache";
@@ -179,6 +182,7 @@ export async function getProducts(
     onlyDeals,
     dealsSince,
     biggestDiscountFirst,
+    productIds,
   ]);
   return {
     ...page,

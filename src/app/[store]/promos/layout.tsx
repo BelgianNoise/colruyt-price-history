@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { KeepFocus } from "@/components/product-filters/keep-focus";
 import { SearchField } from "@/components/product-filters/search-field";
 import { PromoTabs } from "@/components/promos/promo-tabs";
+import { PromosContent } from "@/components/promos/promos-content";
 import { countDeals, getNewDealsPeriod } from "@/lib/deals";
 import { getStoreOrDefault } from "@/lib/stores";
 
@@ -39,7 +40,7 @@ export default async function PromosLayout({
           groupClassName="h-12 rounded pr-1 pl-3.5 sm:h-13"
           inputClassName="text-lg sm:text-xl md:text-xl"
         />
-        {children}
+        <PromosContent>{children}</PromosContent>
       </KeepFocus>
     </>
   );

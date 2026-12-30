@@ -13,6 +13,7 @@ export type Promos = {
 export async function getPromos(
   storeId: string,
   { view, search, aisles, limit }: ProductFilters,
+  productIds?: string[],
 ): Promise<Promos> {
   let newSince: string | null = null;
   if (view === "new") {
@@ -28,6 +29,7 @@ export async function getPromos(
     onlyDeals: true,
     dealsSince: newSince,
     biggestDiscountFirst: true,
+    productIds,
   });
   return {
     aisles: found.aisles,

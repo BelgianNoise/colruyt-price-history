@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { AccountProvider } from "@/components/account/account-provider";
-import { StoreSync } from "@/components/account/store-sync";
+import { UserDataProvider } from "@/components/account/user-data-provider";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -43,8 +43,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <NextIntlClientProvider>
           <AccountProvider>
-            <StoreSync />
-            {children}
+            <UserDataProvider>{children}</UserDataProvider>
           </AccountProvider>
         </NextIntlClientProvider>
         <Analytics />

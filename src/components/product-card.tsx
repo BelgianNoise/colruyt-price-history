@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { DealCondition } from "@/components/deal-condition";
 import { DiscountBadge } from "@/components/discount-badge";
+import { FavouriteButton } from "@/components/favourite-button";
 import { ProductCutout, ProductShadow } from "@/components/product-image";
 import {
   Card,
@@ -25,6 +26,7 @@ export function ProductCard({
   const t = useTranslations("deal");
   const { percentOff } = product;
   const isDeal = percentOff !== null;
+  const name = formatProductName(product.brand, product.name);
   return (
     <Card
       className={cn(
@@ -53,7 +55,7 @@ export function ProductCard({
         </CardContent>
         <CardHeader className="flex-1 content-start gap-0">
           <CardTitle className="text-xl leading-tight font-extrabold group-hover:underline">
-            {formatProductName(product.brand, product.name)}
+            {name}
           </CardTitle>
           <CardDescription className="text-xl leading-tight">
             {product.content}
@@ -86,6 +88,11 @@ export function ProductCard({
           </span>
         </CardFooter>
       </Link>
+      <FavouriteButton
+        productId={product.id}
+        productName={name}
+        className="absolute top-2 right-1.5"
+      />
     </Card>
   );
 }

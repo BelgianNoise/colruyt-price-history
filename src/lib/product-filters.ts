@@ -5,8 +5,10 @@ const MAX_SEARCH_LENGTH = 60;
 
 export type FilteredPage = "/promos" | "/zoeken";
 
+const VIEWS = ["new", "promos", "favourites"] as const;
+
 export type ProductFilters = {
-  view: "new" | "promos" | null; // null: the first tab
+  view: (typeof VIEWS)[number] | null; // null: the first tab
   search: string;
   aisles: string[];
   limit: number;
@@ -31,7 +33,7 @@ export function readFilters(params: URLSearchParams): ProductFilters {
   const pages = Math.ceil(Number(params.get("limit")) / PRODUCTS_PER_PAGE) || 1;
   const aisles = params.get("aisles")?.match(/\d+|other/g) ?? [];
   return {
-    view: view === "new" || view === "promos" ? view : null,
+    view: VIEWS.find((known) => known === view) ?? null,
     search: cleanSearch(params.get("q") ?? ""),
     aisles: [...new Set(aisles)].sort(),
     limit: Math.min(Math.max(pages, 1) * PRODUCTS_PER_PAGE, MAX_PRODUCTS),

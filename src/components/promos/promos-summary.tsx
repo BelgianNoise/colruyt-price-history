@@ -16,6 +16,7 @@ export function PromosSummary({
   function describe() {
     if (filters.search) return t("for", { search: filters.search });
     if (newSince) return t("since", { since: new Date(newSince) });
+    if (filters.view === "favourites" && total === 0) return t("no-favourites");
     if (total > 0 && filters.aisles.length === 0) return t("sorted");
   }
 

@@ -1,5 +1,6 @@
 import { ExternalLinkIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { FavouriteButton } from "@/components/favourite-button";
 import { PillLink } from "@/components/pill-button";
 import { ProductCutout, ProductShadow } from "@/components/product-image";
 import { NotSoldHere } from "@/components/product-page/not-sold-here";
@@ -56,16 +57,24 @@ export function ProductHeading({
               lastSale={product.lastSale}
             />
           )}
-          <PillLink
-            href={`https://www.colruyt.be/nl/producten/${product.articleNumber}`}
-            target="_blank"
-            rel="noreferrer"
-            variant="outline"
-            className="mt-4 border-2 border-foreground"
-          >
-            {t("view-at-colruyt")}
-            <ExternalLinkIcon />
-          </PillLink>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            <FavouriteButton
+              productId={product.id}
+              productName={name}
+              variant="outline"
+              className="size-14 border-2 border-foreground"
+            />
+            <PillLink
+              href={`https://www.colruyt.be/nl/producten/${product.articleNumber}`}
+              target="_blank"
+              rel="noreferrer"
+              variant="outline"
+              className="border-2 border-foreground"
+            >
+              {t("view-at-colruyt")}
+              <ExternalLinkIcon />
+            </PillLink>
+          </div>
         </div>
       </div>
     </section>

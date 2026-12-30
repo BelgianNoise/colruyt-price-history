@@ -70,7 +70,8 @@
     "tabs": {
       "label": "Welke promo's",
       "all": "Alle",
-      "new": "Nieuw"
+      "new": "Nieuw",
+      "favourites": "Favorieten"
     },
     "search": {
       "label": "Zoek in deze promo's",
@@ -81,9 +82,14 @@
       "sorted": "met de grootste korting eerst",
       "since": "sinds {since, date, ::EEEEdMMMM}",
       "for": "voor “{search}”",
+      "no-favourites": "bij je favorieten. Met het hartje bij een product voeg je er toe.",
       "none": "Hier vinden we geen promo's voor.",
       "not-found": "Niet gevonden wat je zocht?",
       "search-all": "Zoek “{search}” in alle producten"
+    },
+    "favourites": {
+      "log-in-reason": "Log in om te zien welke van je favorieten in promo zijn.",
+      "log-in": "Inloggen"
     }
   },
   "promo-page": {
@@ -219,6 +225,10 @@
     "placeholder": "cola zero",
     "button": "zoeken"
   },
+  "favourite-button": {
+    "add": "{name} bij favorieten zetten",
+    "remove": "{name} uit favorieten halen"
+  },
   "podium": {
     "title": "De drie straffste promo's van vandaag"
   },
@@ -307,6 +317,10 @@
     "enabled-stores": "{count, number} winkels die we volgen",
     "other-stores": "{count, number} andere, aan te vragen"
   },
+  "lists-page": {
+    "title": "Mijn lijstjes",
+    "coming-soon": "Binnenkort zet je hier je vaste boodschappen in een lijstje, en zie je wat ze samen kosten."
+  },
   "privacy-page": {
     "title": "Privacy",
     "intro": "Wat er over jou bewaard wordt, en door wie. Een account is niet nodig om prijzen en promo's te bekijken.",
@@ -316,7 +330,7 @@
     },
     "with-account": {
       "title": "Als je een account maakt",
-      "text": "<p>Clerk bewaart je e-mailadres en de toestellen waarop je ingelogd bent, met hun IP-adres en plaats. Log je in met Google, dan krijgt Clerk ook je naam en foto.</p><p>Wij kunnen dat bekijken, maar gebruiken het alleen om je te laten inloggen.</p><p>Zelf bewaren we de winkel die je kiest, zodat je die op elk toestel terugvindt.</p>"
+      "text": "<p>Clerk bewaart je e-mailadres en de toestellen waarop je ingelogd bent, met hun IP-adres en plaats. Log je in met Google, dan krijgt Clerk ook je naam en foto.</p><p>Wij kunnen dat bekijken, maar gebruiken het alleen om je te laten inloggen.</p><p>Zelf bewaren we de winkel die je kiest en je favorieten, zodat je die op elk toestel terugvindt.</p>"
     },
     "companies": {
       "title": "Wie iets te zien krijgt",
@@ -324,7 +338,7 @@
     },
     "your-data": {
       "title": "Je gegevens bekijken of wissen",
-      "text": "<p>Je past je gegevens aan bij <account>Mijn account</account>. Daar kan je onder “Beveiliging” ook je account verwijderen. Dan wissen we ook de winkel die je koos.</p><p>Vragen, of wil je weten wat er over jou bewaard wordt? Mail naar <email></email>.</p>"
+      "text": "<p>Je past je gegevens aan bij <account>Mijn account</account>. Daar kan je onder “Beveiliging” ook je account verwijderen. Dan wissen we ook de winkel die je koos en je favorieten.</p><p>Vragen, of wil je weten wat er over jou bewaard wordt? Mail naar <email></email>.</p>"
     },
     "last-changed": "Laatst aangepast op {day, date, ::dMMMMyyyy}."
   },
