@@ -60,7 +60,7 @@ jobs:
         working-directory: scraper/sql
         run: >-
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1
-          -c "CREATE ROLE colruyt_data_reader; CREATE ROLE colruyt_data_writer;"
+          -c "CREATE ROLE colruyt_data_reader; CREATE ROLE colruyt_data_writer; CREATE ROLE colruyt_data_site;"
           -f schemas_orchestrator.sql
           -f schemas_products.sql
           -f best_prices.sql

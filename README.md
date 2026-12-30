@@ -8,7 +8,7 @@ The data and the database schema come from [colruyt-products-scraper](https://gi
 
 Copy `.env.example` to `.env` and fill in:
 
-- `DATABASE_URL`: a read-only role is enough
+- `DATABASE_URL`: with the role `colruyt_data_site`
 - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`: the development keys of the [Clerk](https://dashboard.clerk.com) app, used for logging in
 
 ```bash

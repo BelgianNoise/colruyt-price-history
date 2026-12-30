@@ -315,7 +315,7 @@
     },
     "with-account": {
       "title": "Als je een account maakt",
-      "text": "<p>Clerk bewaart je e-mailadres en de toestellen waarop je ingelogd bent, met hun IP-adres en plaats. Log je in met Google of Facebook, dan krijgt Clerk ook je naam en foto.</p><p>Wij kunnen dat bekijken, maar gebruiken het alleen om je te laten inloggen.</p>"
+      "text": "<p>Clerk bewaart je e-mailadres en de toestellen waarop je ingelogd bent, met hun IP-adres en plaats. Log je in met Google, dan krijgt Clerk ook je naam en foto.</p><p>Wij kunnen dat bekijken, maar gebruiken het alleen om je te laten inloggen.</p>"
     },
     "companies": {
       "title": "Wie iets te zien krijgt",
