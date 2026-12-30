@@ -1,6 +1,5 @@
 "use client";
 
-import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -10,6 +9,7 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react";
+import { useUserData } from "@/components/account/user-data-provider";
 import { StorePickerPanel } from "@/components/store-picker/store-picker-panel";
 import { Button } from "@/components/shadcn/button";
 import { Dialog, DialogContent } from "@/components/shadcn/dialog";
@@ -25,26 +25,16 @@ export function StorePickerProvider({
   children: ReactNode;
 }) {
   const router = useRouter();
-  const { isSignedIn, getToken } = useAuth();
+  const { savePreferredStoreId } = useUserData();
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const [isChoosing, startChoosing] = useTransition();
 
-  async function saveStore(id: string) {
-    return fetch("/api/store", {
-      method: "POST",
-      headers: isSignedIn
-        ? { Authorization: `Bearer ${await getToken()}` }
-        : {},
-      body: JSON.stringify({ storeId: id }),
-    });
-  }
-
   function chooseStore(id: string) {
     startChoosing(async () => {
-      const response = await saveStore(id).catch(() => null);
-      setFailed(!response?.ok);
-      if (!response?.ok) return;
+      const isSaved = await savePreferredStoreId(id);
+      setFailed(!isSaved);
+      if (!isSaved) return;
       setOpen(false);
       if (id !== storeId) router.refresh();
     });

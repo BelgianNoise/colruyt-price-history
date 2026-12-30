@@ -1,6 +1,8 @@
+import { getFavouriteProductIds } from "@/lib/favourites";
 import { getExternalAuthProviderId } from "@/lib/login";
+import { DEFAULT_STORE_ID } from "@/lib/site";
 import { getStoreCookie, setStoreCookie } from "@/lib/store-cookie";
-import { isEnabledStore } from "@/lib/stores";
+import { getStoreOrDefault } from "@/lib/stores";
 import { getSelectedStoreId, saveSelectedStoreId } from "@/lib/users";
 
 // The store of the account replaces the one in the cookie. An account without a store
@@ -11,16 +13,22 @@ export async function POST(request: Request) {
     return Response.json({ error: "not logged in" }, { status: 401 });
   }
   const inCookie = await getStoreCookie();
-  const inAccount = await getSelectedStoreId(externalAuthProviderId);
-  const changed = inAccount !== null && inAccount !== inCookie;
-  if (changed) {
+  const [inAccount, favouriteProductIds] = await Promise.all([
+    getSelectedStoreId(externalAuthProviderId),
+    getFavouriteProductIds(externalAuthProviderId),
+  ]);
+  const preferredStore = await getStoreOrDefault(
+    inAccount ?? inCookie ?? DEFAULT_STORE_ID,
+  );
+  const storeChanged = inAccount !== null && inAccount !== inCookie;
+  if (storeChanged) {
     await setStoreCookie(inAccount);
   } else if (!inAccount) {
-    const isEnabled = inCookie && (await isEnabledStore(inCookie));
+    const isSelected = preferredStore.id === inCookie;
     await saveSelectedStoreId(
       externalAuthProviderId,
-      isEnabled ? inCookie : null,
+      isSelected ? inCookie : null,
     );
   }
-  return Response.json({ changed });
+  return Response.json({ preferredStore, storeChanged, favouriteProductIds });
 }
