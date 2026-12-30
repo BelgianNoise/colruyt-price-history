@@ -30,6 +30,10 @@ export async function getEnabledStores(): Promise<Store[]> {
   return (await getStores()).filter((store) => store.enabled);
 }
 
+export async function isEnabledStore(id: string): Promise<boolean> {
+  return (await getEnabledStores()).some((store) => store.id === id);
+}
+
 export async function getStoreOrDefault(id: string): Promise<Store> {
   const enabled = await getEnabledStores();
   const store =
