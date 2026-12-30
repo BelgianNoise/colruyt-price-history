@@ -15,7 +15,7 @@ export async function getSelectedStoreId(
 
 export async function saveSelectedStoreId(
   externalAuthProviderId: string,
-  storeId: string,
+  storeId: string | null,
 ) {
   await query(
     `INSERT INTO site.user (external_auth_provider_id, selected_place_id)
