@@ -8,6 +8,10 @@ export const LOCALE = "nl-BE";
 export const DEFAULT_STORE_ID = "605";
 export const STORE_COOKIE = "winkel";
 
+export const LOGIN_PATH = "/inloggen";
+export const ACCOUNT_PATH = "/account";
+export const PRIVACY_PATH = "/privacy";
+
 export const NAVIGATION = [
   { key: "promos", href: "/promos" },
   { key: "search", href: "/zoeken" },

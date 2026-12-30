@@ -1,3 +1,5 @@
+@layer theme, base, clerk, components, utilities;
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -28,6 +30,7 @@
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
   --color-brand-text: var(--brand-text);
+  --color-brand-tab: var(--brand-tab);
   --color-brand-dim: var(--brand-dim);
   --color-deal: var(--deal);
   --color-saving: var(--saving);
@@ -60,6 +63,7 @@
   --brand: #f5822a;
   --brand-soft: #ffeadb;
   --brand-text: #a64300;
+  --brand-tab: #fdc79f;
   --brand-dim: #e3a67b;
   --deal: #d0021b;
   --saving: #0b6b3a;

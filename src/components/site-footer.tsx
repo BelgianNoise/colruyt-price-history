@@ -4,7 +4,12 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { StorePickerButton } from "@/components/store-picker/store-picker";
 import { countProducts, getLastPriceDay } from "@/lib/catalogue";
-import { CONTACT_EMAIL, NAVIGATION, REPOSITORY_URL } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  NAVIGATION,
+  PRIVACY_PATH,
+  REPOSITORY_URL,
+} from "@/lib/site";
 import type { Store } from "@/lib/stores";
 import logo from "../../brand/logo-on-dark.svg";
 
@@ -51,6 +56,9 @@ export async function SiteFooter({ store }: { store: Store }) {
               {t("source-code")}
               <ChevronRightIcon className="size-5" />
             </a>
+            <Link href={PRIVACY_PATH} className={LINK}>
+              {t("privacy")}
+            </Link>
             <div className="mt-2 max-w-md space-y-3 text-base text-white/80">
               <p>{t("discount-explanation")}</p>
               <p>{t("disclaimer")}</p>
