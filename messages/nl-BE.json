@@ -352,5 +352,42 @@
     "title": "De kassa hapert.",
     "text": "We kunnen de prijzen nu niet ophalen. Probeer het zo nog eens.",
     "button": "Opnieuw proberen"
+  },
+  "data-table": {
+    "range": "{first, number} tot {last, number} van {total, number}",
+    "nothing-found": "Niets gevonden",
+    "previous": "Vorige",
+    "next": "Volgende"
+  },
+  "admin": {
+    "navigation": {
+      "title": "Beheer",
+      "stores": "Winkels"
+    },
+    "status": {
+      "none": "niet uitgevoerd",
+      "queued": "in wachtrij",
+      "running": "bezig",
+      "success": "gelukt",
+      "failed": "mislukt"
+    },
+    "stores": {
+      "search-label": "Zoek een winkel",
+      "search-placeholder": "Zoek op naam, gemeente of nummer",
+      "filter-label": "Status",
+      "filter": {
+        "all": "Alle winkels",
+        "enabled": "Actief",
+        "disabled": "Niet actief",
+        "failed-today": "Vandaag mislukt"
+      },
+      "store": "Winkel",
+      "today": "Vandaag",
+      "schedule": "Planning",
+      "no-schedule": "geen",
+      "last-days": "Laatste 14 dagen",
+      "failed-days": "{count, plural, =0 {Geen enkele dag mislukt} one {# dag mislukt} other {# dagen mislukt}}",
+      "enabled": "Actief"
+    }
   }
 }
