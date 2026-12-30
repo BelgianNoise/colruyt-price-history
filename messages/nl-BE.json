@@ -22,6 +22,16 @@
     "menu": "Menu",
     "store": "Winkel:"
   },
+  "account": {
+    "title": "Mijn account",
+    "menu": "Account",
+    "profile": "Profiel",
+    "log-in": "Inloggen",
+    "log-out": "Uitloggen",
+    "log-in-reason": "Om je favorieten en lijstjes bij te houden.",
+    "email-placeholder": "jij@voorbeeld.be",
+    "code-sent": "We stuurden een code van 6 cijfers naar:"
+  },
   "site-footer": {
     "product-count": "{count, number} producten, elke ochtend opnieuw nagekeken.",
     "last-prices": "Laatste prijzen: {day, date, ::EEEEdMMMMyyyy}",
@@ -29,6 +39,7 @@
     "menu": "Onderaan",
     "choose-other-store": "{store}, andere winkel kiezen",
     "source-code": "Broncode op GitHub",
+    "privacy": "Privacy",
     "discount-explanation": "De percentages in het rood vergelijken de beste prijs van vandaag met de gemiddelde prijs van de laatste 30 dagen. Zo krijg je een beter beeld van de effectieve kortingen.",
     "disclaimer": "Een onafhankelijk project, niet gelieerd aan Colruyt of Colruyt Group. Aan de prijzen kan je geen rechten ontlenen."
   },
@@ -294,6 +305,27 @@
     "choose": "Kies {store}",
     "enabled-stores": "{count, number} winkels die we volgen",
     "other-stores": "{count, number} andere, aan te vragen"
+  },
+  "privacy-page": {
+    "title": "Privacy",
+    "intro": "Wat er over jou bewaard wordt, en door wie. Een account is niet nodig om prijzen en promo's te bekijken.",
+    "without-account": {
+      "title": "Als je gewoon rondkijkt",
+      "text": "<p><b>Je winkel.</b> Die onthouden we een jaar in een cookie op je toestel.</p><p><b>Je locatie.</b> Alleen als je op “Zoek dicht bij mij” klikt. Ze blijft in je browser, wij krijgen ze niet.</p><p><b>Bezoekcijfers.</b> We tellen welke pagina's bekeken worden, vanaf welk soort toestel en ongeveer waar. Zonder cookies, en zonder te weten wie je bent.</p><p><b>Controle op nepaccounts.</b> De dienst waarmee je inlogt, Clerk, laadt op elke pagina. Clerk kijkt of je ingelogd bent en controleert je browser en IP-adres, om nepaccounts tegen te houden. Daarvoor bewaart Clerk cookies en andere gegevens in je browser, ook als je niet inlogt.</p>"
+    },
+    "with-account": {
+      "title": "Als je een account maakt",
+      "text": "<p>Clerk bewaart je e-mailadres en de toestellen waarop je ingelogd bent, met hun IP-adres en plaats. Log je in met Google of Facebook, dan krijgt Clerk ook je naam en foto.</p><p>Wij kunnen dat bekijken, maar gebruiken het alleen om je te laten inloggen.</p>"
+    },
+    "companies": {
+      "title": "Wie iets te zien krijgt",
+      "text": "<p><b>Vercel</b> zet de site online en telt de bezoeken, en ziet daarbij je IP-adres. <b>Clerk</b> regelt het inloggen. Dat zijn Amerikaanse bedrijven, dus je gegevens kunnen in de Verenigde Staten terechtkomen. Allebei volgen ze de afspraken daarover tussen Europa en de Verenigde Staten, het Data Privacy Framework.</p><p>Er staat geen reclame op de site en we verkopen geen gegevens.</p>"
+    },
+    "your-data": {
+      "title": "Je gegevens bekijken of wissen",
+      "text": "<p>Je past je gegevens aan bij <account>Mijn account</account>. Daar kan je onder “Beveiliging” ook je account verwijderen.</p><p>Vragen, of wil je weten wat er over jou bewaard wordt? Mail naar <email></email>.</p>"
+    },
+    "last-changed": "Laatst aangepast op {day, date, ::dMMMMyyyy}."
   },
   "not-found-page": {
     "meta-title": "Pagina niet gevonden",

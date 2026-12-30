@@ -3,6 +3,7 @@ import { Alegreya_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
+import { AccountProvider } from "@/components/account/account-provider";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -39,7 +40,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={await getLocale()} className={alegreyaSans.variable}>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <AccountProvider>{children}</AccountProvider>
+        </NextIntlClientProvider>
         <Analytics />
       </body>
     </html>

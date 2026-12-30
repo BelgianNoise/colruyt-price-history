@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@clerk/localizations": "^4.30.0",
+    "@clerk/nextjs": "^7.15.3",
     "@imagemagick/magick-wasm": "^0.0.47",
     "@vercel/analytics": "^2.0.0",
     "@vercel/functions": "^4.0.8",

@@ -44,6 +44,8 @@ jobs:
           --health-retries 30
     env:
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/colruyt_data
+      # Made up: the build needs a key, but never calls Clerk.
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_Y2xlcmsuZXhhbXBsZS5jb20k
     steps:
       - uses: actions/checkout@v7
 
