@@ -1,6 +1,7 @@
 "use client";
 
 import { useTable, type ColumnDef, type RowData } from "@tanstack/react-table";
+import { useEffect } from "react";
 import { SortButton } from "@/components/data-table/sort-button";
 import { TablePagination } from "@/components/data-table/table-pagination";
 import {
@@ -32,7 +33,11 @@ export function DataTable<Row extends RowData>({
     columns,
     data: rows,
     initialState: { pagination: { pageIndex: 0, pageSize: ROWS_PER_PAGE } },
+    autoResetPageIndex: false, // it also goes back when the same rows get new data
   });
+  const { setPageIndex } = table;
+  const { sorting } = table.state;
+  useEffect(() => setPageIndex(0), [setPageIndex, rows.length, sorting]);
 
   return (
     <>
@@ -82,7 +87,7 @@ export function DataTable<Row extends RowData>({
         page={table.state.pagination.pageIndex}
         pageSize={ROWS_PER_PAGE}
         total={rows.length}
-        onPageChange={table.setPageIndex}
+        onPageChange={setPageIndex}
       />
     </>
   );

@@ -387,7 +387,10 @@
       "no-schedule": "geen",
       "last-days": "Laatste 14 dagen",
       "failed-days": "{count, plural, =0 {Geen enkele dag mislukt} one {# dag mislukt} other {# dagen mislukt}}",
-      "enabled": "Actief"
+      "enabled": "Actief",
+      "enabled-label": "{store} actief",
+      "start": "Nu starten",
+      "start-label": "{store} nu starten"
     }
   }
 }

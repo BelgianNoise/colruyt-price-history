@@ -1,5 +1,6 @@
 import "server-only";
 import { utcDay } from "d3-time";
+import { io } from "next/cache";
 import { requireAdmin } from "@/lib/admin/login";
 import { query } from "@/lib/db";
 
@@ -28,6 +29,7 @@ export async function getDayStatuses(
   dayCount: number,
 ): Promise<Map<string, DayStatus[]>> {
   await requireAdmin();
+  await io(); // Next.js asks for this before reading the current date, makes the query way less complex
   const days = getLastDays(dayCount);
   const rows = await query<DayStatus & { storeId: string }>(
     `SELECT place_id AS "storeId",

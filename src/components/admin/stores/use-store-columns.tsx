@@ -1,9 +1,10 @@
 import { createColumnHelper } from "@tanstack/react-table";
-import { CheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { StatusBadge } from "@/components/admin/status-badge";
+import { EnabledSwitch } from "@/components/admin/stores/enabled-switch";
 import { LastDays } from "@/components/admin/stores/last-days";
+import { StartButton } from "@/components/admin/stores/start-button";
 import type { AdminStore } from "@/lib/admin/stores";
 import type { DataTableFeatures } from "@/lib/data-table-features";
 
@@ -18,7 +19,8 @@ export function useStoreColumns() {
           header: t("store"),
           cell: ({ row: { original: store } }) => (
             <>
-              <span className="font-semibold">{store.name}</span>{" - "}
+              <span className="font-semibold">{store.name}</span>
+              {" - "}
               <span className="text-muted-foreground">{store.id}</span>
             </>
           ),
@@ -55,14 +57,14 @@ export function useStoreColumns() {
         }),
         helper.accessor("enabled", {
           header: t("enabled"),
-          cell: ({ getValue }) =>
-            getValue() === true && (
-              <CheckIcon
-                role="img"
-                aria-label={t("enabled")}
-                className="size-5"
-              />
-            ),
+          cell: ({ row: { original: store } }) => (
+            <EnabledSwitch store={store} />
+          ),
+        }),
+        helper.display({
+          id: "start",
+          cell: ({ row: { original: store } }) =>
+            store.enabled && <StartButton store={store} />,
         }),
       ]),
     [t],
