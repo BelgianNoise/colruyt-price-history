@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { AccountProvider } from "@/components/account/account-provider";
+import { StoreSync } from "@/components/account/store-sync";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -41,7 +42,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={await getLocale()} className={alegreyaSans.variable}>
       <body>
         <NextIntlClientProvider>
-          <AccountProvider>{children}</AccountProvider>
+          <AccountProvider>
+            <StoreSync />
+            {children}
+          </AccountProvider>
         </NextIntlClientProvider>
         <Analytics />
       </body>

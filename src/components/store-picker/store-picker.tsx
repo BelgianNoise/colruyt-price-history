@@ -1,5 +1,6 @@
 "use client";
 
+import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -24,16 +25,24 @@ export function StorePickerProvider({
   children: ReactNode;
 }) {
   const router = useRouter();
+  const { isSignedIn, getToken } = useAuth();
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const [isChoosing, startChoosing] = useTransition();
 
+  async function saveStore(id: string) {
+    return fetch("/api/store", {
+      method: "POST",
+      headers: isSignedIn
+        ? { Authorization: `Bearer ${await getToken()}` }
+        : {},
+      body: JSON.stringify({ storeId: id }),
+    });
+  }
+
   function chooseStore(id: string) {
     startChoosing(async () => {
-      const response = await fetch("/api/store", {
-        method: "POST",
-        body: JSON.stringify({ storeId: id }),
-      }).catch(() => null);
+      const response = await saveStore(id).catch(() => null);
       setFailed(!response?.ok);
       if (!response?.ok) return;
       setOpen(false);

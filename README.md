@@ -10,6 +10,7 @@ Copy `.env.example` to `.env` and fill in:
 
 - `DATABASE_URL`: with the role `colruyt_data_site`
 - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`: the development keys of the [Clerk](https://dashboard.clerk.com) app, used for logging in
+- `CLERK_WEBHOOK_SIGNING_SECRET`: only in production, where Clerk calls `/api/webhooks/clerk` when a user deletes their account
 
 ```bash
 npm install

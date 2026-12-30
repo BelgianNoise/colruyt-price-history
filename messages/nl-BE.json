@@ -281,6 +281,7 @@
     "current-store": "Jouw winkel",
     "close": "Sluiten",
     "remembered": "We onthouden je keuze op dit toestel.",
+    "remembered-in-account": "We onthouden je keuze in je account.",
     "loading-failed": "We kunnen de winkels nu niet ophalen.",
     "choosing-failed": "Kiezen is niet gelukt. Probeer het nog eens.",
     "locating-failed": "Je browser geeft je locatie niet door. Zoek op gemeente of postcode.",
@@ -315,7 +316,7 @@
     },
     "with-account": {
       "title": "Als je een account maakt",
-      "text": "<p>Clerk bewaart je e-mailadres en de toestellen waarop je ingelogd bent, met hun IP-adres en plaats. Log je in met Google, dan krijgt Clerk ook je naam en foto.</p><p>Wij kunnen dat bekijken, maar gebruiken het alleen om je te laten inloggen.</p>"
+      "text": "<p>Clerk bewaart je e-mailadres en de toestellen waarop je ingelogd bent, met hun IP-adres en plaats. Log je in met Google, dan krijgt Clerk ook je naam en foto.</p><p>Wij kunnen dat bekijken, maar gebruiken het alleen om je te laten inloggen.</p><p>Zelf bewaren we de winkel die je kiest, zodat je die op elk toestel terugvindt.</p>"
     },
     "companies": {
       "title": "Wie iets te zien krijgt",
@@ -323,7 +324,7 @@
     },
     "your-data": {
       "title": "Je gegevens bekijken of wissen",
-      "text": "<p>Je past je gegevens aan bij <account>Mijn account</account>. Daar kan je onder “Beveiliging” ook je account verwijderen.</p><p>Vragen, of wil je weten wat er over jou bewaard wordt? Mail naar <email></email>.</p>"
+      "text": "<p>Je past je gegevens aan bij <account>Mijn account</account>. Daar kan je onder “Beveiliging” ook je account verwijderen. Dan wissen we ook de winkel die je koos.</p><p>Vragen, of wil je weten wat er over jou bewaard wordt? Mail naar <email></email>.</p>"
     },
     "last-changed": "Laatst aangepast op {day, date, ::dMMMMyyyy}."
   },

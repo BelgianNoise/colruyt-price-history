@@ -1,5 +1,6 @@
 "use client";
 
+import { useAuth } from "@clerk/nextjs";
 import { CheckIcon, MapPinIcon, SearchIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -44,6 +45,7 @@ export function StorePickerPanel({
   onChoose,
 }: StorePickerPanelProps) {
   const t = useTranslations("store-picker");
+  const { isSignedIn } = useAuth();
   const [stores, setStores] = useState<Store[]>([]);
   const [loadingFailed, setLoadingFailed] = useState(false);
   const [search, setSearch] = useState("");
@@ -79,7 +81,8 @@ export function StorePickerPanel({
     ? found.filter((store) => !store.enabled).slice(0, MAX_OTHER_STORES)
     : [];
   const distance = (store: Store) =>
-    position && t("distance", { km: Math.round(distanceInKm(position, store)) });
+    position &&
+    t("distance", { km: Math.round(distanceInKm(position, store)) });
 
   function showEnabled() {
     setSearch("");
@@ -188,7 +191,7 @@ export function StorePickerPanel({
         </div>
 
         <p className="border-t px-4 pt-3.5 pb-4 text-base leading-snug text-muted-foreground md:px-7">
-          {t("remembered")}
+          {isSignedIn ? t("remembered-in-account") : t("remembered")}
         </p>
       </div>
 
