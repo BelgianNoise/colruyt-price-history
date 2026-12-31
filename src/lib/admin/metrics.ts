@@ -1,4 +1,4 @@
-import { formatDuration, formatMegabytes, formatNumber } from "@/lib/format";
+import { formatBytes, formatDuration, formatNumber } from "@/lib/format";
 
 export const METRICS = [
   "duration", // in seconds
@@ -16,6 +16,6 @@ export type Metrics = Record<Metric, number | null>; // null: not known (yet)
 
 export function formatMetric(metric: Metric, value: number): string {
   if (metric === "duration") return formatDuration(value);
-  if (metric === "bandwidth") return formatMegabytes(value);
+  if (metric === "bandwidth") return formatBytes(value);
   return formatNumber(value);
 }

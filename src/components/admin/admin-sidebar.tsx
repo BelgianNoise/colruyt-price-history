@@ -1,6 +1,6 @@
 "use client";
 
-import { ListIcon, StoreIcon } from "lucide-react";
+import { LayoutGridIcon, ListIcon, StoreIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -14,9 +14,13 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/shadcn/sidebar";
-import { ADMIN_NAVIGATION } from "@/lib/admin/navigation";
+import { ADMIN_NAVIGATION, ADMIN_PATH } from "@/lib/admin/navigation";
 
-const ICONS = { stores: StoreIcon, executions: ListIcon };
+const ICONS = {
+  overview: LayoutGridIcon,
+  stores: StoreIcon,
+  executions: ListIcon,
+};
 
 export function AdminSidebar() {
   const t = useTranslations("admin.navigation");
@@ -37,7 +41,9 @@ export function AdminSidebar() {
             <SidebarMenu>
               {ADMIN_NAVIGATION.map(({ key, href }) => {
                 const Icon = ICONS[key];
-                const isActive = pathname.startsWith(href);
+                const isActive =
+                  pathname === href ||
+                  (href !== ADMIN_PATH && pathname.startsWith(href));
                 return (
                   <SidebarMenuItem key={key}>
                     <SidebarMenuButton

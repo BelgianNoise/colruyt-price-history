@@ -365,8 +365,42 @@
   "admin": {
     "navigation": {
       "title": "Beheer",
+      "overview": "Overzicht",
       "stores": "Winkels",
       "executions": "Uitvoeringen"
+    },
+    "overview": {
+      "period": "Periode",
+      "periods": {
+        "30-days": "30 dagen",
+        "all": "Alles"
+      },
+      "averages": "Gemiddeld",
+      "average": {
+        "requestsPerDay": "Requests per dag",
+        "failedRequestsPerDay": "Mislukte requests per dag",
+        "bandwidthPerDay": "Data per dag",
+        "duration": "Duur per uitvoering",
+        "prices": "Prijzen per uitvoering"
+      },
+      "totals": "Totaal",
+      "total": {
+        "requests": "Requests",
+        "bandwidth": "Data",
+        "prices": "Prijzen",
+        "executions": "Uitvoeringen"
+      },
+      "failed": "{count, number} mislukt",
+      "steps": {
+        "30-days": "Per dag, alle winkels samen",
+        "all": "Per maand, alle winkels samen"
+      },
+      "database": "Database",
+      "table": "Tabel",
+      "rows": "Rijen",
+      "size": "Grootte",
+      "accounts": "Accounts",
+      "added": "+{added, number} in 30 dagen"
     },
     "trigger": {
       "cron": "planning",

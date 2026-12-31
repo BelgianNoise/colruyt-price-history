@@ -1,3 +1,4 @@
+import prettyBytes from "pretty-bytes";
 import { LOCALE } from "@/lib/site";
 
 const euroFormat = new Intl.NumberFormat(LOCALE, {
@@ -38,14 +39,9 @@ export function formatNumber(value: number): string {
   return (value < 10 ? smallNumberFormat : numberFormat).format(value);
 }
 
-const megabyteFormat = new Intl.NumberFormat(LOCALE, {
-  style: "unit",
-  unit: "megabyte",
-  maximumFractionDigits: 0,
-});
-
-export function formatMegabytes(bytes: number): string {
-  return megabyteFormat.format(bytes / 1_000_000);
+// "640 kB", "20,3 MB" and "7,8 GB"
+export function formatBytes(bytes: number): string {
+  return prettyBytes(bytes, { locale: LOCALE });
 }
 
 // "1 min 04 s"

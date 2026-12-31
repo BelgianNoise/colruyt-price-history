@@ -63,3 +63,14 @@ const shortDayFormat = new Intl.DateTimeFormat(LOCALE, {
 export function formatShortDay(day: string): string {
   return shortDayFormat.format(new Date(day));
 }
+
+const monthFormat = new Intl.DateTimeFormat(LOCALE, {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+// "2026-12-01" becomes "dec 2026"
+export function formatMonth(day: string): string {
+  return monthFormat.format(new Date(day));
+}
