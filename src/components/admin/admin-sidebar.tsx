@@ -1,6 +1,6 @@
 "use client";
 
-import { StoreIcon } from "lucide-react";
+import { ListIcon, StoreIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -16,7 +16,7 @@ import {
 } from "@/components/shadcn/sidebar";
 import { ADMIN_NAVIGATION } from "@/lib/admin/navigation";
 
-const ICONS = { stores: StoreIcon };
+const ICONS = { stores: StoreIcon, executions: ListIcon };
 
 export function AdminSidebar() {
   const t = useTranslations("admin.navigation");

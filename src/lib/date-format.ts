@@ -14,6 +14,19 @@ export function formatDateTime(date: Date): string {
   return dateTimeFormat.format(date);
 }
 
+const shortDateTimeFormat = new Intl.DateTimeFormat(LOCALE, {
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: TIME_ZONE,
+});
+
+// "31 dec, 10:00"
+export function formatShortDateTime(date: Date): string {
+  return shortDateTimeFormat.format(date);
+}
+
 const weekdayTimeFormat = new Intl.DateTimeFormat(LOCALE, {
   weekday: "long",
   day: "numeric",
@@ -26,4 +39,27 @@ const weekdayTimeFormat = new Intl.DateTimeFormat(LOCALE, {
 // "donderdag 31 december om 10:00"
 export function formatWeekdayTime(date: Date): string {
   return weekdayTimeFormat.format(date);
+}
+
+const timeFormat = new Intl.DateTimeFormat(LOCALE, {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  timeZone: TIME_ZONE,
+});
+
+// "10:06:12"
+export function formatTime(date: Date): string {
+  return timeFormat.format(date);
+}
+
+const shortDayFormat = new Intl.DateTimeFormat(LOCALE, {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+
+// "2026-12-31" becomes "31 dec"
+export function formatShortDay(day: string): string {
+  return shortDayFormat.format(new Date(day));
 }

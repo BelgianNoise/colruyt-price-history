@@ -97,3 +97,16 @@ export const getStoreDetails = cache(
     return store ?? null;
   },
 );
+
+export async function getStoresWithExecutions(): Promise<
+  { id: string; name: string }[]
+> {
+  await requireAdmin();
+  return query(
+    `SELECT s.place_id AS id, coalesce(settings.display_name, s.name) AS name
+     FROM scraper.store s
+     LEFT JOIN site.store_settings settings ON settings.place_id = s.place_id
+     WHERE EXISTS (SELECT FROM scraper.execution WHERE place_id = s.place_id)
+     ORDER BY name`,
+  );
+}

@@ -24,15 +24,19 @@ const ARIA_SORT = { asc: "ascending", desc: "descending" } as const;
 export function DataTable<Row extends RowData>({
   columns,
   rows,
+  hasPagination = true,
 }: {
   columns: ColumnDef<DataTableFeatures, Row>[]; // stable between renders, just like rows
   rows: Row[];
+  hasPagination?: boolean;
 }) {
   const table = useTable({
     features: dataTableFeatures,
     columns,
     data: rows,
     initialState: { pagination: { pageIndex: 0, pageSize: ROWS_PER_PAGE } },
+    manualPagination: !hasPagination,
+    enableSorting: hasPagination,
     autoResetPageIndex: false, // it also goes back when the same rows get new data
   });
   const { setPageIndex } = table;
@@ -52,7 +56,7 @@ export function DataTable<Row extends RowData>({
                     <TableHead
                       key={header.id}
                       aria-sort={sorted ? ARIA_SORT[sorted] : undefined}
-                      className="h-12 px-4 text-muted-foreground"
+                      className="h-12 px-3 text-muted-foreground"
                     >
                       {header.column.getCanSort() ? (
                         <SortButton
@@ -74,7 +78,7 @@ export function DataTable<Row extends RowData>({
             {table.getRowModel().rows.map((row) => (
               <TableRow key={row.id} className="relative">
                 {row.getAllCells().map((cell) => (
-                  <TableCell key={cell.id} className="h-13 px-4">
+                  <TableCell key={cell.id} className="h-13 px-3">
                     <table.FlexRender cell={cell} />
                   </TableCell>
                 ))}
@@ -83,12 +87,14 @@ export function DataTable<Row extends RowData>({
           </TableBody>
         </Table>
       </div>
-      <TablePagination
-        page={table.state.pagination.pageIndex}
-        pageSize={ROWS_PER_PAGE}
-        total={rows.length}
-        onPageChange={setPageIndex}
-      />
+      {hasPagination && (
+        <TablePagination
+          page={table.state.pagination.pageIndex}
+          pageSize={ROWS_PER_PAGE}
+          total={rows.length}
+          onPageChange={setPageIndex}
+        />
+      )}
     </>
   );
 }

@@ -365,7 +365,44 @@
   "admin": {
     "navigation": {
       "title": "Beheer",
-      "stores": "Winkels"
+      "stores": "Winkels",
+      "executions": "Uitvoeringen"
+    },
+    "trigger": {
+      "cron": "planning",
+      "manual": "met de hand"
+    },
+    "metrics": {
+      "duration": "Duur",
+      "products": "Producten",
+      "prices": "Prijzen",
+      "promotions": "Promoties",
+      "requests": "Requests",
+      "failedRequests": "Mislukte requests",
+      "cookieReloads": "Cookies vernieuwd",
+      "bandwidth": "Data"
+    },
+    "executions": {
+      "started": "Gestart",
+      "not-started": "nog niet",
+      "store": "Winkel",
+      "status": "Status",
+      "trigger": "Door",
+      "all-stores": "Alle winkels",
+      "no-stores": "Geen winkel gevonden",
+      "all-statuses": "Alle statussen"
+    },
+    "execution": {
+      "title": "Uitvoering",
+      "error": "Fout",
+      "trigger": "Gestart door",
+      "queued": "In wachtrij gezet",
+      "finished": "Klaar",
+      "output": "Dump",
+      "no-output": "geen",
+      "metrics": "Cijfers",
+      "this-one": "Deze uitvoering",
+      "average": "Gem. 14 dagen ervoor"
     },
     "status": {
       "none": "niet uitgevoerd",
@@ -429,7 +466,10 @@
       "cancel": "Annuleren",
       "delete": "Verwijderen",
       "delete-title": "Planning verwijderen?",
-      "delete-text": "De uitvoeringen van deze planning blijven bewaard."
+      "delete-text": "De uitvoeringen van deze planning blijven bewaard.",
+      "averages": "Gemiddeld per uitvoering, laatste {days} dagen",
+      "executions": "Uitvoeringen",
+      "all-executions": "Alle uitvoeringen"
     }
   }
 }
