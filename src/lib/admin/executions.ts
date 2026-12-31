@@ -3,6 +3,7 @@ import { utcDay } from "d3-time";
 import { io } from "next/cache";
 import { requireAdmin } from "@/lib/admin/login";
 import { query } from "@/lib/db";
+import { TIME_ZONE } from "@/lib/site";
 
 export type ExecutionStatus = "queued" | "running" | "success" | "failed";
 
@@ -11,8 +12,6 @@ export type DayStatus = {
   lastStatus: ExecutionStatus | null; // null: no execution that day
   hasFailed: boolean; // also when a later execution succeeded
 };
-
-const TIME_ZONE = "Europe/Brussels";
 
 // The last days in Belgium as "2026-12-30", today last. Swedish dates (sv-SE) are written that way.
 function getLastDays(count: number): string[] {

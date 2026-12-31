@@ -27,7 +27,7 @@ export function LastDays({ days }: { days: DayStatus[] }) {
           <div
             role="img"
             aria-label={t("stores.failed-days", { count: failedDays })}
-            className="flex w-fit"
+            className="relative flex w-fit"
           >
             {days.map(({ day, lastStatus, hasFailed }) => {
               const status = hasFailed ? "failed" : (lastStatus ?? "none");

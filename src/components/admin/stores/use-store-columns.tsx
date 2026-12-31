@@ -1,10 +1,12 @@
 import { createColumnHelper } from "@tanstack/react-table";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { StatusBadge } from "@/components/admin/status-badge";
-import { EnabledSwitch } from "@/components/admin/stores/enabled-switch";
+import { StoreEnabledSwitch } from "@/components/admin/stores/store-enabled-switch";
 import { LastDays } from "@/components/admin/stores/last-days";
-import { StartButton } from "@/components/admin/stores/start-button";
+import { QueueStoreExecutionButton } from "@/components/admin/stores/queue-store-execution-button";
+import { ADMIN_STORES_PATH } from "@/lib/admin/navigation";
 import type { AdminStore } from "@/lib/admin/stores";
 import type { DataTableFeatures } from "@/lib/data-table-features";
 
@@ -19,7 +21,12 @@ export function useStoreColumns() {
           header: t("store"),
           cell: ({ row: { original: store } }) => (
             <>
-              <span className="font-semibold">{store.name}</span>
+              <Link
+                href={`${ADMIN_STORES_PATH}/${store.id}`}
+                className="font-semibold after:absolute after:inset-0 hover:underline" // the whole row
+              >
+                {store.name}
+              </Link>
               {" - "}
               <span className="text-muted-foreground">{store.id}</span>
             </>
@@ -58,13 +65,23 @@ export function useStoreColumns() {
         helper.accessor("enabled", {
           header: t("enabled"),
           cell: ({ row: { original: store } }) => (
-            <EnabledSwitch store={store} />
+            <StoreEnabledSwitch
+              storeId={store.id}
+              storeName={store.name}
+              enabled={store.enabled}
+            />
           ),
         }),
         helper.display({
           id: "start",
           cell: ({ row: { original: store } }) =>
-            store.enabled && <StartButton store={store} />,
+            store.enabled && (
+              <QueueStoreExecutionButton
+                storeId={store.id}
+                storeName={store.name}
+                isBusy={store.isBusy}
+              />
+            ),
         }),
       ]),
     [t],

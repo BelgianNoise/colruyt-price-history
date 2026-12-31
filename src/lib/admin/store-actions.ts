@@ -2,10 +2,13 @@
 
 import { refresh } from "next/cache";
 import { requireAdmin } from "@/lib/admin/login";
+import {
+  storeSchema,
+  type StoreValues,
+} from "@/components/admin/store/store-form-schema";
 import { query } from "@/lib/db";
 import { DEFAULT_STORE_ID } from "@/lib/site";
 
-// The public site follows within 15 minutes, when its list of stores is read again.
 export async function setStoreEnabled(storeId: string, enabled: boolean) {
   await requireAdmin();
   if (storeId === DEFAULT_STORE_ID && !enabled) {
@@ -15,6 +18,37 @@ export async function setStoreEnabled(storeId: string, enabled: boolean) {
     storeId,
     enabled,
   ]);
+  refresh();
+}
+
+export async function updateStore(storeId: string, values: StoreValues) {
+  await requireAdmin();
+  const store = storeSchema.parse(values);
+  await query(
+    `WITH store AS (
+       UPDATE scraper.store
+       SET name = $2, street = $3, postal_code = $4, city = $5, latitude = $6, longitude = $7,
+           notes = nullif($8, '')
+       WHERE place_id = $1
+       RETURNING place_id
+     )
+     INSERT INTO site.store_settings (place_id, display_name, show_on_map)
+     SELECT place_id, nullif($9, ''), $10 FROM store
+     ON CONFLICT (place_id)
+     DO UPDATE SET display_name = excluded.display_name, show_on_map = excluded.show_on_map`,
+    [
+      storeId,
+      store.name,
+      store.street,
+      store.postalCode,
+      store.city,
+      store.latitude,
+      store.longitude,
+      store.notes,
+      store.displayName,
+      store.showOnMap,
+    ],
+  );
   refresh();
 }
 

@@ -72,7 +72,7 @@ export function DataTable<Row extends RowData>({
           </TableHeader>
           <TableBody>
             {table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
+              <TableRow key={row.id} className="relative">
                 {row.getAllCells().map((cell) => (
                   <TableCell key={cell.id} className="h-13 px-4">
                     <table.FlexRender cell={cell} />

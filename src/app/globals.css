@@ -102,6 +102,11 @@
   --saving: #3fae78;
 }
 
+/* The admin section has its own font, also for the titles of shadcn. */
+.dark .font-heading {
+  font-family: inherit;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/60;

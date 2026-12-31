@@ -359,6 +359,9 @@
     "previous": "Vorige",
     "next": "Volgende"
   },
+  "form": {
+    "save-error": "Opslaan is mislukt. Probeer het opnieuw."
+  },
   "admin": {
     "navigation": {
       "title": "Beheer",
@@ -391,6 +394,42 @@
       "enabled-label": "{store} actief",
       "start": "Nu starten",
       "start-label": "{store} nu starten"
+    },
+    "store": {
+      "title": "Winkel",
+      "schedules": "Planning",
+      "add-schedule": "Planning toevoegen",
+      "no-schedules": "Geen planning: deze winkel start niet vanzelf.",
+      "cron": "Cron",
+      "invalid-cron": "Geen geldige cron, bijvoorbeeld: 0 10 * * *",
+      "time-zone": "Tijdzone",
+      "invalid-time-zone": "Geen geldige tijdzone, bijvoorbeeld: Europe/Brussels",
+      "enabled": "Actief",
+      "next-run": "Volgende uitvoering",
+      "last-triggered": "Laatst gestart",
+      "none": "geen",
+      "required": "Vul dit in",
+      "name": "Naam",
+      "display-name": "Naam op de site",
+      "street": "Straat en nummer",
+      "postal-code": "Postcode",
+      "invalid-postal-code": "Vier cijfers",
+      "city": "Gemeente",
+      "latitude": "Breedtegraad",
+      "invalid-latitude": "Een getal van 49 tot 52",
+      "longitude": "Lengtegraad",
+      "invalid-longitude": "Een getal van 2 tot 7",
+      "notes": "Notities",
+      "show-on-map": "Naam tonen op de kaart",
+      "id": "Winkelnummer",
+      "users": "Accounts met deze winkel",
+      "created": "Toegevoegd",
+      "updated": "Gewijzigd",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "delete": "Verwijderen",
+      "delete-title": "Planning verwijderen?",
+      "delete-text": "De uitvoeringen van deze planning blijven bewaard."
     }
   }
 }

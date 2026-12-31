@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { useStoreColumns } from "@/components/admin/stores/use-store-columns";
 import { DataTable } from "@/components/data-table/data-table";
-import { CustomSelect } from "@/components/custom-select";
+import { CustomSelect } from "@/components/forms/custom-select";
 import {
   InputGroup,
   InputGroupAddon,
