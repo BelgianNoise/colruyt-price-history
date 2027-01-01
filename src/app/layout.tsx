@@ -35,6 +35,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+export const prefetch = "partial";
+
 export const viewport: Viewport = { themeColor: "#f5822a" };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

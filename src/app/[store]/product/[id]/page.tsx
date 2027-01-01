@@ -20,7 +20,7 @@ export const instant = false;
 
 type Props = PageProps<"/[store]/product/[id]">;
 
-// Next.js wants at least one. The other products are built on their first visit.
+// Next.js wants at least one. The other products are built on every visit.
 export function generateStaticParams() {
   return [{ id: "158778" }];
 }

@@ -3,7 +3,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  partialPrefetching: true,
+  // true also stores every product page that someone visits: too many ISR writes on Vercel.
+  partialPrefetching: false,
   cacheLife: {
     // Prices change once a day. Expires late, so pages keep working while the database is down.
     prices: { stale: 300, revalidate: 900, expire: 604800 },
