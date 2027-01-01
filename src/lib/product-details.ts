@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { formatAisleNames } from "@/lib/aisles";
 import { query } from "@/lib/db";
-import { PRODUCT_IMAGE } from "@/lib/products";
+import { PRODUCT_IMAGES, SAVED_IMAGES } from "@/lib/product-images";
 
 export type ProductPrice = {
   best: number;
@@ -24,6 +24,7 @@ export type ProductDetails = {
   name: string;
   content: string;
   image: string | null;
+  cutout: string | null; // null: not made yet
   isWeightArticle: boolean;
   articleNumber: string;
   countryOfOrigin: string;
@@ -42,7 +43,7 @@ export async function getProductDetails(
   "use cache";
   cacheLife("prices");
   const [product] = await query<ProductDetails>(
-    `SELECT p.id, p.brand, p.name, p.content, ${PRODUCT_IMAGE} AS image,
+    `SELECT p.id, p.brand, p.name, p.content, ${PRODUCT_IMAGES},
             p.is_weight_article AS "isWeightArticle",
             coalesce(nullif(p.seo_brand, ''), p.brand) AS "fullBrandName",
             p.commercial_article_number AS "articleNumber",
@@ -72,6 +73,7 @@ export async function getProductDetails(
               'price', latest.basic_price
             ) END AS "lastSale"
      FROM products.product p
+     ${SAVED_IMAGES}
      LEFT JOIN products.best_price b ON b.product_id = p.id AND b.place_id = $1
      LEFT JOIN products.average_price a ON a.product_id = p.id AND a.place_id = $1
      LEFT JOIN LATERAL (

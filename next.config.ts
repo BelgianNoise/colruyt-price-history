@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  // Both stop `next dev` from creating AGENTS.md.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   cacheComponents: true,
   // true also stores every product page that someone visits: too many ISR writes on Vercel.
   partialPrefetching: false,

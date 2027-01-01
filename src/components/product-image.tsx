@@ -28,15 +28,6 @@ export function ProductImage({
   );
 }
 
-export function ProductCutout({ src, ...props }: ProductImageProps) {
-  return (
-    <ProductImage
-      {...props}
-      src={src && `/cutout?photo=${encodeURIComponent(src)}`}
-    />
-  );
-}
-
 export function ProductShadow({ className }: { className?: string }) {
   return (
     <span

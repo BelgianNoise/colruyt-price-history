@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { query } from "@/lib/db";
 import { formatAisleName } from "@/lib/format";
+import { IMAGE_BUCKET } from "@/lib/product-images";
 import type { Aisle } from "@/lib/products";
 
 export type AisleWithPhoto = Aisle & { photo: string | null };
@@ -47,8 +48,10 @@ export async function getAisles(storeId: string): Promise<AisleWithPhoto[]> {
     `SELECT coalesce(nullif(p.top_category_id, ''), 'other') AS id,
             min(p.top_category_name) AS name,
             count(*)::int AS count,
-            (SELECT photo.square_image
+            (SELECT CASE WHEN saved.source_url IS NULL THEN photo.square_image
+                         ELSE '${IMAGE_BUCKET}' || saved.original_key END
              FROM products.product photo
+             LEFT JOIN products.image saved ON saved.source_url = photo.square_image
              WHERE photo.id = ANY ($2) AND photo.top_category_id = p.top_category_id
              LIMIT 1) AS photo
      FROM products.best_price b

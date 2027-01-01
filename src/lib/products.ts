@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { formatAisleNames } from "@/lib/aisles";
 import { query } from "@/lib/db";
+import { PRODUCT_IMAGES, SAVED_IMAGES } from "@/lib/product-images";
 
 export type Aisle = { id: string; name: string; count: number };
 
@@ -11,6 +12,7 @@ export type Product = {
   name: string;
   content: string;
   image: string | null;
+  cutout: string | null; // null: not made yet
   isWeightArticle: boolean;
   price: number;
   minQuantity: number | null;
@@ -36,10 +38,6 @@ type ProductsQuery = {
   productIds?: string[];
 };
 
-// A product without a photo has the address of a picture we can't reach.
-export const PRODUCT_IMAGE = `
-  nullif(p.square_image, 'https://ecgproductsvc.colruyt.int/noPicForArticle_5.jpg')`;
-
 // What the promos and the search page show, in one query:
 //   $1 the store
 //   $2 the search text, or '' for no search
@@ -62,7 +60,7 @@ const PRODUCTS_QUERY = `
   -- matches, from 0 to 4. The word that matches worst decides.
   -- In a regular expression, \\m is the start of a word and \\M the end.
   product AS MATERIALIZED (
-    SELECT p.id, p.brand, p.name, p.content, ${PRODUCT_IMAGE} AS image,
+    SELECT p.id, p.brand, p.name, p.content, ${PRODUCT_IMAGES},
            p.is_weight_article AS "isWeightArticle",
            p.search_text,
            coalesce(nullif(p.top_category_id, ''), 'other') AS "aisleId",
@@ -89,6 +87,7 @@ const PRODUCTS_QUERY = `
     FROM products.best_price b
     JOIN products.product p ON p.id = b.product_id
     JOIN products.average_price a USING (place_id, product_id)
+    ${SAVED_IMAGES}
     -- search_text without the name of the aisle at the end
     CROSS JOIN left(
       p.search_text,
@@ -193,7 +192,7 @@ export async function getProducts(
 
 // The columns of the type Product.
 export const PRODUCT_COLUMNS = `
-  p.id, p.brand, p.name, p.content, ${PRODUCT_IMAGE} AS image,
+  p.id, p.brand, p.name, p.content, ${PRODUCT_IMAGES},
   p.is_weight_article AS "isWeightArticle",
   b.best_price::float8 AS price, b.min_quantity::float8 AS "minQuantity", b.unit,
   a.average_30_days::float8 AS "usualPrice",
@@ -203,7 +202,8 @@ export const PRODUCT_COLUMNS = `
 export const PRODUCT_TABLES = `
   products.best_price b
   JOIN products.product p ON p.id = b.product_id
-  JOIN products.average_price a USING (place_id, product_id)`;
+  JOIN products.average_price a USING (place_id, product_id)
+  ${SAVED_IMAGES}`;
 
 // $1 is the store, $2 how many products.
 export function biggestDiscountQuery(where: string) {

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { DealCondition } from "@/components/deal-condition";
 import { DiscountBadge } from "@/components/discount-badge";
-import { ProductCutout } from "@/components/product-image";
+import { ProductImage } from "@/components/product-image";
 import type { Deal } from "@/lib/deals";
 import { formatEuro, formatProductName } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -69,8 +69,8 @@ function PodiumStep({
   const name = formatProductName(deal.brand, deal.name);
   return (
     <Link href={`/product/${deal.id}`} prefetch={false} className="block">
-      <ProductCutout
-        src={deal.image}
+      <ProductImage
+        src={deal.cutout ?? deal.image}
         alt=""
         preload
         className={cn("mx-auto w-11/12 origin-bottom object-bottom", step.image, UPRIGHT)}

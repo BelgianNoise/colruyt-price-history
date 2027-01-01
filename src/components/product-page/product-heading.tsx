@@ -2,7 +2,7 @@ import { ExternalLinkIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FavouriteButton } from "@/components/favourite-button";
 import { PillLink } from "@/components/pill-button";
-import { ProductCutout, ProductShadow } from "@/components/product-image";
+import { ProductImage, ProductShadow } from "@/components/product-image";
 import { NotSoldHere } from "@/components/product-page/not-sold-here";
 import { PriceTag } from "@/components/product-page/price-tag";
 import { ProductBreadcrumb } from "@/components/product-page/product-breadcrumb";
@@ -10,6 +10,7 @@ import { formatProductName } from "@/lib/format";
 import type { ProductDetails } from "@/lib/product-details";
 import type { ProductPromotion } from "@/lib/product-promotions";
 import type { StorePrice } from "@/lib/store-prices";
+import { cn } from "@/lib/utils";
 
 export function ProductHeading({
   product,
@@ -35,13 +36,18 @@ export function ProductHeading({
           <p className="mt-2 text-xl sm:text-2xl">{product.content}</p>
         </div>
         <div className="mt-4 mb-10 [grid-area:photo] md:my-0 md:self-center">
-          <ProductCutout
-            src={product.image}
+          <ProductImage
+            src={product.cutout ?? product.image}
             alt={name}
             preload
             className="mx-auto h-56 w-full object-bottom md:h-64 lg:h-88 xl:h-110"
           />
-          <ProductShadow className="-mt-3 h-7 from-foreground/45 md:h-9" />
+          <ProductShadow
+            className={cn(
+              "-mt-3 h-7 from-foreground/45 md:h-9",
+              !product.cutout && "invisible",
+            )}
+          />
         </div>
         <div className="[grid-area:price] md:mt-8">
           {product.price ? (

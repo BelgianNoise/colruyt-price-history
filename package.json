@@ -14,7 +14,6 @@
     "@clerk/localizations": "^4.30.0",
     "@clerk/nextjs": "^7.15.3",
     "@hookform/resolvers": "^7.1.1",
-    "@imagemagick/magick-wasm": "^0.0.47",
     "@tanstack/react-table": "^9.3.8",
     "@vercel/analytics": "^2.0.0",
     "@vercel/functions": "^4.0.8",

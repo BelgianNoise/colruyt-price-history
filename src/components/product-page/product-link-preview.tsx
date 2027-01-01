@@ -58,9 +58,9 @@ export function ProductLinkPreview({
         <img
           src={photo}
           alt=""
-          width={360}
-          height={500}
-          style={{ objectFit: "contain" }}
+          width={420}
+          height={420}
+          style={{ marginRight: 40 }}
         />
       </div>
       <div
