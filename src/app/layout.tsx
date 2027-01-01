@@ -40,8 +40,15 @@ export const prefetch = "partial";
 export const viewport: Viewport = { themeColor: "#f5822a" };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  // The texts of the admin pages are not sent to visitors.
-  const messages = { ...(await getMessages()), admin: undefined };
+  // Every page contains these texts a few times, so leave out the big groups that only the server uses.
+  const messages = {
+    ...(await getMessages()),
+    admin: undefined,
+    "landing-page": undefined,
+    "privacy-page": undefined,
+    "product-page": undefined,
+    "site-footer": undefined,
+  };
   return (
     <html lang={await getLocale()} className={alegreyaSans.variable}>
       <body>
