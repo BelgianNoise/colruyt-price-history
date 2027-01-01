@@ -26,7 +26,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
 
 export const config = {
   matcher: [
-    "/((?!api/|cutout|.*opengraph-image|_next/|_vercel/|.*\\.).*)",
+    "/((?!api/|.*opengraph-image|_next/|_vercel/|.*\\.).*)",
     "/admin/:path*",
   ],
 };

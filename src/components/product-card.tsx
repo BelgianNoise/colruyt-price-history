@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { DealCondition } from "@/components/deal-condition";
 import { DiscountBadge } from "@/components/discount-badge";
 import { FavouriteButton } from "@/components/favourite-button";
-import { ProductImage } from "@/components/product-image";
+import { ProductImage, ProductShadow } from "@/components/product-image";
 import {
   Card,
   CardContent,
@@ -47,10 +47,11 @@ export function ProductCard({
       >
         <CardContent>
           <ProductImage
-            src={product.image}
+            src={product.cutout ?? product.image}
             alt=""
             className="mx-auto mt-6.5 h-40 w-5/6 object-bottom"
           />
+          <ProductShadow className={cn(!product.cutout && "invisible")} />
         </CardContent>
         <CardHeader className="flex-1 content-start gap-0">
           <CardTitle className="text-xl leading-tight font-extrabold group-hover:underline">
