@@ -70,9 +70,7 @@ export default async function ProductPage({ params }: Props) {
       <Suspense>
         <SamePromotionLoader store={store} productId={product.id} />
       </Suspense>
-      <Suspense>
-        <SimilarProductsLoader store={store} productId={product.id} />
-      </Suspense>
+      <SimilarProductsLoader storeId={store.id} productId={product.id} />
       <ProductFacts product={product} />
     </>
   );

@@ -171,9 +171,6 @@
       "title": "Ook in deze promo",
       "link": "Alle {count, number} producten in deze promo"
     },
-    "similar-products": {
-      "title": "Lijkt hierop"
-    },
     "facts": {
       "title": "Over dit product",
       "brand": "Merk",
@@ -201,6 +198,9 @@
       "no-price": "Elke prijs en elke promo, per winkel"
     },
     "view-at-colruyt": "Bekijk op colruyt.be"
+  },
+  "similar-products": {
+    "title": "Lijkt hierop"
   },
   "aisles": {
     "title": "Afdeling",
