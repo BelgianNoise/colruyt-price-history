@@ -34,6 +34,12 @@
   --color-brand-dim: var(--brand-dim);
   --color-deal: var(--deal);
   --color-saving: var(--saving);
+  --color-sidebar: var(--card);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-accent: var(--accent);
+  --color-sidebar-accent-foreground: var(--accent-foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
   --leading-display: 0.9;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -71,6 +77,34 @@
   --chart-lowest: #1f6fb2;
   --chart-highest: #8e2a6b;
   --radius: 0.5rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #16110d;
+  --foreground: #f4ede6;
+  --card: #1e1712;
+  --card-foreground: #f4ede6;
+  --popover: #2a211a;
+  --popover-foreground: #f4ede6;
+  --primary: #f4ede6;
+  --primary-foreground: #1e1712;
+  --secondary: #352b24;
+  --secondary-foreground: #f4ede6;
+  --muted: #352b24;
+  --muted-foreground: #b5a89c;
+  --accent: #4a2c15;
+  --accent-foreground: #ffc79c;
+  --destructive: #f2686c;
+  --border: #382d25;
+  --input: #7d6e62;
+  --ring: #f4ede6;
+  --saving: #3fae78;
+}
+
+/* The admin section has its own font, also for the titles of shadcn. */
+.dark .font-heading {
+  font-family: inherit;
 }
 
 @layer base {

@@ -4,6 +4,7 @@ export const REPOSITORY_URL =
 export const CONTACT_EMAIL = "arthur.joppart@gmail.com";
 
 export const LOCALE = "nl-BE";
+export const TIME_ZONE = "Europe/Brussels";
 
 export const DEFAULT_STORE_ID = "605";
 export const STORE_COOKIE = "winkel";

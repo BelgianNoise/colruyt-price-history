@@ -11,6 +11,7 @@ const plain = (text: string) =>
     .trim();
 
 function rank(store: Store, search: string): number {
+  if (store.id === search) return 0;
   if (plain(store.name).startsWith(search)) return 0;
   if (plain(store.name).includes(search)) return 1;
   if (plain(`${store.postalCode} ${store.city}`).includes(search)) return 2;
@@ -18,7 +19,7 @@ function rank(store: Store, search: string): number {
   return Infinity;
 }
 
-export function findStores(stores: Store[], text: string): Store[] {
+export function findStores<S extends Store>(stores: S[], text: string): S[] {
   const search = plain(text);
   if (!search) return stores;
   return stores

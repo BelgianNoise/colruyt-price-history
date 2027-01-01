@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Alegreya_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { AccountProvider } from "@/components/account/account-provider";
 import { UserDataProvider } from "@/components/account/user-data-provider";
@@ -38,10 +38,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: "#f5822a" };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // The texts of the admin pages are not sent to visitors.
+  const messages = { ...(await getMessages()), admin: undefined };
   return (
     <html lang={await getLocale()} className={alegreyaSans.variable}>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           <AccountProvider>
             <UserDataProvider>{children}</UserDataProvider>
           </AccountProvider>

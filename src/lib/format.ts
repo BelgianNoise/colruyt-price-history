@@ -1,3 +1,4 @@
+import prettyBytes from "pretty-bytes";
 import { LOCALE } from "@/lib/site";
 
 const euroFormat = new Intl.NumberFormat(LOCALE, {
@@ -24,6 +25,31 @@ export function formatPriceChange(amount: number): string {
   const cents = Math.round(amount * 100);
   if (cents === 0) return "=";
   return `${cents > 0 ? "+" : "−"} ${formatEuro(Math.abs(cents) / 100).replace(/^€\s*/, "")}`;
+}
+
+const numberFormat = new Intl.NumberFormat(LOCALE, {
+  maximumFractionDigits: 0,
+});
+const smallNumberFormat = new Intl.NumberFormat(LOCALE, {
+  maximumFractionDigits: 1,
+});
+
+// "16.408" and "0,3"
+export function formatNumber(value: number): string {
+  return (value < 10 ? smallNumberFormat : numberFormat).format(value);
+}
+
+// "640 kB", "20,3 MB" and "7,8 GB"
+export function formatBytes(bytes: number): string {
+  return prettyBytes(bytes, { locale: LOCALE });
+}
+
+// "1 min 04 s"
+export function formatDuration(seconds: number): string {
+  const rounded = Math.round(seconds);
+  const minutes = Math.floor(rounded / 60);
+  if (minutes === 0) return `${rounded} s`;
+  return `${minutes} min ${String(rounded % 60).padStart(2, "0")} s`;
 }
 
 const listFormat = new Intl.ListFormat(LOCALE);

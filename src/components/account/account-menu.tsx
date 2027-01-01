@@ -4,6 +4,7 @@ import { useClerk } from "@clerk/nextjs";
 import { UserIcon } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { UserRole, useUserRole } from "@/components/account/use-user-role";
 import { Button } from "@/components/shadcn/button";
 import {
   DropdownMenu,
@@ -11,6 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/shadcn/dropdown-menu";
+import { ADMIN_PATH } from "@/lib/admin/navigation";
 import { ACCOUNT_PATH } from "@/lib/site";
 
 const ITEM = "min-h-11 px-3 text-xl font-bold";
@@ -18,6 +20,7 @@ const ITEM = "min-h-11 px-3 text-xl font-bold";
 export function AccountMenu() {
   const t = useTranslations("account");
   const { signOut } = useClerk();
+  const role = useUserRole();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -34,6 +37,14 @@ export function AccountMenu() {
         >
           {t("title")}
         </DropdownMenuItem>
+        {role === UserRole.ADMIN && (
+          <DropdownMenuItem
+            className={ITEM}
+            render={<Link href={ADMIN_PATH} />}
+          >
+            {t("admin")}
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem className={ITEM} onClick={() => signOut()}>
           {t("log-out")}
         </DropdownMenuItem>
