@@ -20,7 +20,7 @@ export const instant = false;
 
 type Props = PageProps<"/[store]/product/[id]">;
 
-// Next.js wants at least one. The other products are built on their first visit.
+// Next.js wants at least one. The other products are built on every visit.
 export function generateStaticParams() {
   return [{ id: "158778" }];
 }
@@ -70,9 +70,7 @@ export default async function ProductPage({ params }: Props) {
       <Suspense>
         <SamePromotionLoader store={store} productId={product.id} />
       </Suspense>
-      <Suspense>
-        <SimilarProductsLoader store={store} productId={product.id} />
-      </Suspense>
+      <SimilarProductsLoader storeId={store.id} productId={product.id} />
       <ProductFacts product={product} />
     </>
   );

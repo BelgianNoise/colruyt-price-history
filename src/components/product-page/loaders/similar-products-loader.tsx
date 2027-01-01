@@ -1,24 +1,29 @@
-import { getTranslations } from "next-intl/server";
+"use client";
+
+import { useTranslations } from "next-intl";
+import { LoadDataWhenOnScreen } from "@/components/load-data-when-on-screen";
 import { ProductSection } from "@/components/product-section";
-import { getSimilarProducts } from "@/lib/similar-products";
-import type { Store } from "@/lib/stores";
+import type { Product } from "@/lib/products";
 
-const MAX_PRODUCTS = 8;
-
-export async function SimilarProductsLoader({
-  store,
+export function SimilarProductsLoader({
+  storeId,
   productId,
 }: {
-  store: Store;
+  storeId: string;
   productId: string;
 }) {
-  const t = await getTranslations("product-page.similar-products");
-  const products = await getSimilarProducts(store.id, productId, MAX_PRODUCTS);
+  const t = useTranslations("similar-products");
   return (
-    <ProductSection
-      heading={{ title: t("title") }}
-      layout="horizontal-scrolling-cards"
-      products={products}
-    />
+    <LoadDataWhenOnScreen<Product[]>
+      url={`/api/similar-products/${storeId}/${productId}`}
+    >
+      {(products) => (
+        <ProductSection
+          heading={{ title: t("title") }}
+          layout="horizontal-scrolling-cards"
+          products={products}
+        />
+      )}
+    </LoadDataWhenOnScreen>
   );
 }
